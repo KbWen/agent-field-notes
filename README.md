@@ -314,7 +314,7 @@ Have you seen a pattern in how AI coding agents behave, with a real incident beh
 
 The bar is simple. It must be **anonymized** (no company, client, person, or repository names, no paths, no secrets), in **your own words**, backed by a **real incident** rather than generic best-practice, and written in an **objective tone**.
 
-You can submit it two ways: the low-friction [issue form](./.github/ISSUE_TEMPLATE/new-field-note.yml), or a direct pull request. If you would rather not be named, say so and we'll credit it anonymously. Every submission is reviewed before merge. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for details.
+You can submit it two ways: the low-friction [issue form](https://github.com/KbWen/agent-field-notes/issues/new?template=new-field-note.yml), or a direct pull request. If you would rather not be named, say so and we'll credit it anonymously. Every submission is reviewed before merge. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for details.
 
 ## License
 

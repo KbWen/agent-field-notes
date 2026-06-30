@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing a field note! Please keep it **anonymized**, **objective**, and grounded in a **real incident**. See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for the bar. If you're describing a publicly reported incident rather than your own, please say so and link the source.
+        Thanks for contributing a field note! Please keep it **anonymized**, **objective**, and grounded in a **real incident**. See [CONTRIBUTING.md](https://github.com/KbWen/agent-field-notes/blob/main/CONTRIBUTING.md) for the bar. If you're describing a publicly reported incident rather than your own, please say so and link the source.
   - type: input
     id: title
     attributes:

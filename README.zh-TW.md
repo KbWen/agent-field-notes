@@ -44,7 +44,7 @@ AI 編碼代理很好用，而它們的失誤是有模式的。多數規則清�
 
 你有看過某個 AI 代理的行為模式，背後也有一次真實事故嗎？歡迎補充。格式很小：一個標題、一句觀察、一兩句去識別化的經過、一條具體防護準則。
 
-門檻很單純：必須去識別化（沒有公司／客戶／人名／repo 名稱、沒有路徑、沒有密鑰）、用你自己的話、有一次真實事故撐著（不是泛泛的最佳實務）、語氣客觀。可走 [issue 表單](./.github/ISSUE_TEMPLATE/new-field-note.yml) 或直接送 PR。不想具名也可以，我們會以匿名方式致謝。每則投稿都會在合併前審核。詳見 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
+門檻很單純：必須去識別化（沒有公司／客戶／人名／repo 名稱、沒有路徑、沒有密鑰）、用你自己的話、有一次真實事故撐著（不是泛泛的最佳實務）、語氣客觀。可走 [issue 表單](https://github.com/KbWen/agent-field-notes/issues/new?template=new-field-note.yml) 或直接送 PR。不想具名也可以，我們會以匿名方式致謝。每則投稿都會在合併前審核。詳見 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
 
 ## 授權
 
