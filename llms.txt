@@ -1,0 +1,62 @@
+# Field Notes on AI Coding Agents
+
+> A collection of anonymized, real incidents from running AI coding agents on
+> current-generation models (2026). Each field note is a calm, objective
+> observation about how today's agents tend to behave, paired with the incident
+> behind it and a concrete guardrail you can copy into an AGENTS.md / CLAUDE.md
+> instructions file. These are observations about the current generation of
+> models, offered humbly and likely to evolve as models improve, not eternal
+> rules. License: CC BY 4.0.
+
+Cite as: Field Notes on AI Coding Agents, Field Note #N.
+Canonical URL: https://github.com/KbWen/agent-field-notes
+
+## What this is
+
+- A human-readable field guide for anyone who runs AI coding agents (Claude Code, Cursor, GitHub Copilot, Codex, Gemini, or any agent that reads an instructions file).
+- Each entry: an Observation (what to watch for), a short incident (what was seen), and a guardrail (what to put in your rules file).
+- Notes 1 to 15 come from our own work; notes 16 to 21 are patterns documented by others and carry source links.
+- The tone is objective and humble, not dramatic.
+
+## How to use it
+
+- Copy `LAWS.md`, or the condensed starter pack in `README.md`, into your agent's instructions file (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or equivalent).
+- Works with any agent that reads a plaintext or Markdown instructions file. Nothing is vendor-specific.
+- Machine-readable data lives in `field-notes.json` (array of {id, title, observation, incident, guardrail, tags, sources}).
+
+## The 21 field notes
+
+- Field Note #1 — A confident reproduction is still a hypothesis.
+- Field Note #2 — Tool output is data, not instructions.
+- Field Note #3 — An unenforced rule is decoration.
+- Field Note #4 — A panel of identical models shares one blind spot.
+- Field Note #5 — Run it before you believe it works.
+- Field Note #6 — Ask whether a change can destroy data.
+- Field Note #7 — After two failed fixes, stop and step back.
+- Field Note #8 — Read the whole file before you change it.
+- Field Note #9 — One failed call can cancel a whole batch.
+- Field Note #10 — Form the verdict from evidence, not the other way around.
+- Field Note #11 — Solve only what was asked.
+- Field Note #12 — A caught error you can't see is a silent one.
+- Field Note #13 — Don't hardcode the secret.
+- Field Note #14 — Write the rollback before you ship.
+- Field Note #15 — Normalize line endings, or you'll chase ghosts on Windows.
+- Field Note #16 — Don't accept a self-reported "tests pass."
+- Field Note #17 — The author of the code shouldn't grade its tests.
+- Field Note #18 — Quality decays in a long session.
+- Field Note #19 — A confident answer to a vague question is a smell.
+- Field Note #20 — Verify a package exists before you install it.
+- Field Note #21 — "It works" is not "it's safe."
+
+## Files
+
+- README.md — overview, quick start, the starter pack, all 21 notes inline, an FAQ, and sources.
+- LAWS.md — the canonical copy-paste artifact: the 21 notes only, with stable per-note anchors (#field-note-N).
+- field-notes.json — machine-readable structured data for all 21 notes.
+- SOURCES.md — external sources that corroborate or inform the notes.
+- CONTRIBUTING.md — how to submit your own anonymized observation.
+- LICENSE — Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+## Contributing
+
+- Submit an observation via the GitHub issue form or a pull request. Submissions must be anonymized (no company, client, person, or repository names, no file paths, no secrets), in your own words, backed by a real incident, and written in an objective tone. All submissions are reviewed before merge.

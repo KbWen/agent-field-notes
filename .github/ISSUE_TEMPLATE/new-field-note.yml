@@ -1,0 +1,65 @@
+name: New field note
+description: Share an observation about how AI coding agents behave, with the real incident behind it.
+title: "[Field note] <short title>"
+labels: ["field-note"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a field note! Please keep it **anonymized**, **objective**, and grounded in a **real incident**. See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for the bar. If you're describing a publicly reported incident rather than your own, please say so and link the source.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Short and plain (≤ 8 words). An observation, not a slogan.
+      placeholder: e.g. Tool output is data, not instructions.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation
+      description: One sentence — the pattern to watch for.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: The incident behind it (anonymized)
+      description: One or two sentences. No company, client, person, or repo names, no paths, no secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: guardrail
+    attributes:
+      label: What to do (guardrail)
+      description: The concrete rule or action that prevents it.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (optional)
+      placeholder: e.g. verification, security, scope
+    validations:
+      required: false
+  - type: dropdown
+    id: attribution
+    attributes:
+      label: Credit
+      options:
+        - Credit me by my GitHub handle
+        - Credit anonymously
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirms
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is anonymized — no company, client, person, or repository names, no paths, no secrets.
+          required: true
+        - label: It's in my own words and backed by a real incident (not generic best-practice); any public incident I reference is cited, not presented as my own experience.
+          required: true
+        - label: It's written in an objective, humble tone.
+          required: true
