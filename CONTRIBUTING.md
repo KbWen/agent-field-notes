@@ -40,7 +40,8 @@ Every submission must be:
   issue and fill in the four fields. We'll help shape it into a note.
 - **Pull request:** add your note to `LAWS.md` in the standard format, mirror it into
   `README.md` and `field-notes.json` (and `llms.txt` if titles change), and check the
-  boxes in the PR template.
+  boxes in the PR template. CI runs `tools/check_consistency.py` to verify these four
+  surfaces stay in sync automatically.
 
 Prefer not to be named? Say so, and we'll credit the note anonymously.
 

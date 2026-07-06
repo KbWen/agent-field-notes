@@ -10,4 +10,4 @@
 - [ ] **Original** — my own words; any publicly reported incident is cited, not retold as my own experience.
 - [ ] **Real incident behind it** — not generic best-practice.
 - [ ] **Objective, humble tone**, consistent with the existing notes.
-- [ ] If I added or edited a note, I updated all of: `README.md`, `LAWS.md`, and `field-notes.json` (and `llms.txt` if titles changed).
+- [ ] If I added or edited a note, I updated all of: `README.md`, `LAWS.md`, and `field-notes.json` (and `llms.txt` if titles changed) — CI runs `tools/check_consistency.py` to verify this automatically.
