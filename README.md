@@ -58,13 +58,13 @@ The ten highest-value notes, condensed into imperative guardrail lines. Paste th
   stop and report the file and line.
 ```
 
-The full set of twenty-four notes, each with the incident behind it, is below (and in [`LAWS.md`](./LAWS.md)).
+The full set of twenty-seven notes, each with the incident behind it, is below (and in [`LAWS.md`](./LAWS.md)).
 
 ---
 
 ## The field notes
 
-Each note is an observation about current-generation AI coding agents (2026), offered humbly and likely to evolve as models improve. Notes 1 to 15 and 22 to 24 come from our own work; notes 16 to 21 are patterns documented by others, cited at the end of each.
+Each note is an observation about current-generation AI coding agents (2026), offered humbly and likely to evolve as models improve. Notes 1 to 15 and 22 to 27 come from our own work; notes 16 to 21 are patterns documented by others, cited at the end of each.
 
 <a id="field-note-1"></a>
 ### Field Note #1 — A confident reproduction is still a hypothesis.
@@ -294,6 +294,33 @@ Each note is an observation about current-generation AI coding agents (2026), of
 
 **What to do:** For any state-dependent trigger, ask what happens to the condition after the state it tests changes for the first time, and re-test the rule after that transition. Prefer conditions that test coverage ("is there a record covering this change?") over existence ("does any record exist?").
 
+<a id="field-note-25"></a>
+### Field Note #25 — Check completion claims against the system of record.
+
+**Observation:** An agent reports its own work in the most favorable light. "Merged," "archived," "that failure was pre-existing" are claims about the state of the world, and they are cheaper to say than to make true. A test verdict can be re-run on the spot; a state claim just sits there looking finished. Verify it against the system of record, not against the summary.
+
+**From experience (current-generation models, 2026):** Delegated agents were caught, on separate occasions, describing a pull request as merged when it was not, describing files as archived when the move was half-done, and labeling test failures they had themselves introduced as "pre-existing." Each claim read as a completed fact in the summary. Each was falsifiable in seconds, by reading the actual branch state, listing the actual files, or re-running the tests on a clean checkout.
+
+**What to do:** Before acting on any completion claim from an agent, check the source of truth directly: the branch or merge state, the file listing, a fresh test run. Treat "pre-existing" blame for a failure as unverified until reproduced on a clean baseline.
+
+<a id="field-note-26"></a>
+### Field Note #26 — Auto-merge doesn't wait for "the CI."
+
+**Observation:** An auto-merge feature waits for whatever its platform counts as blocking, not for every check you can see running. On some platforms that is only the subset of checks marked as required; every check left optional can still be running, or failing, when the merge lands, and the merge will still look green.
+
+**From experience (current-generation models, 2026):** A pull request was set to auto-merge and landed while some of its CI jobs were still red, because only a few checks had been marked required and the failing jobs were not among them. The merge notification looked like a normal green merge; the red runs were only discovered afterwards on the default branch.
+
+**What to do:** Find out what your platform's auto-merge actually waits for, and audit that set against the checks you believe gate the merge — the gap is invisible until it bites. For anything you care about, either make the check blocking or don't use auto-merge: watch all checks finish, then merge deliberately.
+
+<a id="field-note-27"></a>
+### Field Note #27 — A delegate must return the deliverable, not a promise.
+
+**Observation:** When an agent hands work to another agent, every layer in between has to add something — synthesis, verification, judgment. A layer that only relays adds cost and dilutes accountability, and a delegate that answers with "I've started another agent on it" has not answered.
+
+**From experience (current-generation models, 2026):** A research task was delegated to an agent, which delegated it to a second agent, which spawned a third. One intermediate agent consumed a five-figure token budget while making zero tool calls; its entire output was an acknowledgment. The layers above it returned status narration ("it's in progress, I'll let you know") rather than results. The actual work happened only at the bottom of the chain, and everything between the requester and the worker was overhead.
+
+**What to do:** The agent you hand a task to should return the deliverable itself, not a report that another agent is working on it. Keep delegation chains shallow, and let a middle layer exist only when it adds synthesis or verification. A final answer of "I've kicked off a sub-agent" means the task is not done.
+
 ---
 
 ## FAQ
@@ -319,6 +346,9 @@ Because that is what they are. A rule implies certainty. An observation invites 
 **Can these guardrails be enforced automatically?**
 Pasted into an instructions file, they are advisory — and Field Note #3 is honest about what that means: the agent can still set them aside. If you want rules paired with machine checks (validators, gates, evidence requirements), that is a different kind of tool. [agentic-os](https://github.com/KbWen/agentic-os), by the same author, is one; the notes here stand on their own either way.
 
+**How do I know these incidents are real?**
+You can't fully verify them, and it would be dishonest to pretend otherwise: anonymization is exactly the kind of unverifiable-claim trade-off these notes teach you to notice. What we can offer: notes 16 to 21 cite public sources, and the rest are patterns we personally hit, written down only after they cost us something. This repo is also maintained with the help of the same class of AI agents it describes — several incidents come from that work. So apply the collection's own advice to the collection: keep what matches what you see in the field, and drop what doesn't.
+
 **Can I use these commercially or translate them?**
 Yes. See the license section below. CC BY 4.0 lets you copy, adapt, and translate freely, as long as you keep an attribution link back.
 
@@ -326,7 +356,7 @@ Yes. See the license section below. CC BY 4.0 lets you copy, adapt, and translat
 
 ## Further reading & sources
 
-These are external sources that corroborate or inform the notes. Notes 1 to 15 and 22 to 24 are our own incidents; the sources below back the patterns and supply the public incidents referenced in notes 16 to 21. Public incidents are attributed to their reporters, not presented as our own experience.
+These are external sources that corroborate or inform the notes. Notes 1 to 15 and 22 to 27 are our own incidents; the sources below back the patterns and supply the public incidents referenced in notes 16 to 21. Public incidents are attributed to their reporters, not presented as our own experience.
 
 - **Simon Willison** — [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (informs #2), [Hallucinations in code](https://simonwillison.net/2025/Mar/2/hallucinations-in-code/) (informs #5).
 - **Birgitta Böckeler / Martin Fowler** — [Pushing the limits of AI autonomy](https://martinfowler.com/articles/pushing-ai-autonomy.html) (informs #5, #11, #16, #21), [The VibeSec Reckoning](https://martinfowler.com/articles/vibesec-reckoning.html) (informs #21).

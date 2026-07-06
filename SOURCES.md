@@ -1,6 +1,6 @@
 # Sources
 
-External sources that corroborate or inform the field notes. Notes 1 to 15 and 22 to 24
+External sources that corroborate or inform the field notes. Notes 1 to 15 and 22 to 27
 are our own incidents; the sources below back the patterns and supply the public incidents
 referenced in notes 16 to 21. Public incidents are attributed to their reporters, not
 presented as our own experience.

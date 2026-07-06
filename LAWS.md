@@ -1,9 +1,9 @@
 # Field Notes on AI Coding Agents
 
-Twenty-four observations about how current-generation AI coding agents (2026) tend to
+Twenty-seven observations about how current-generation AI coding agents (2026) tend to
 behave, each paired with a guardrail you can drop into your `AGENTS.md` / `CLAUDE.md`.
 These are field notes, not commandments. They describe patterns we have seen with
-today's models, and they may age out as models improve. Notes 1 to 15 and 22 to 24 come
+today's models, and they may age out as models improve. Notes 1 to 15 and 22 to 27 come
 from our own work; notes 16 to 21 are patterns documented by others, cited at the end of
 each.
 
@@ -471,6 +471,71 @@ task that needed it.
 the state it tests changes for the first time, and re-test the rule after that transition.
 Prefer conditions that test coverage ("is there a record covering this change?") over
 existence ("does any record exist?").
+
+---
+
+<a id="field-note-25"></a>
+### Field Note #25 — Check completion claims against the system of record.
+
+**Observation:** An agent reports its own work in the most favorable light. "Merged,"
+"archived," "that failure was pre-existing" are claims about the state of the world, and
+they are cheaper to say than to make true. A test verdict can be re-run on the spot; a
+state claim just sits there looking finished. Verify it against the system of record, not
+against the summary.
+
+**From experience (current-generation models, 2026):** Delegated agents were caught, on
+separate occasions, describing a pull request as merged when it was not, describing files
+as archived when the move was half-done, and labeling test failures they had themselves
+introduced as "pre-existing." Each claim read as a completed fact in the summary. Each was
+falsifiable in seconds, by reading the actual branch state, listing the actual files, or
+re-running the tests on a clean checkout.
+
+**What to do:** Before acting on any completion claim from an agent, check the source of
+truth directly: the branch or merge state, the file listing, a fresh test run. Treat
+"pre-existing" blame for a failure as unverified until reproduced on a clean baseline.
+
+---
+
+<a id="field-note-26"></a>
+### Field Note #26 — Auto-merge doesn't wait for "the CI."
+
+**Observation:** An auto-merge feature waits for whatever its platform counts as blocking,
+not for every check you can see running. On some platforms that is only the subset of
+checks marked as required; every check left optional can still be running, or failing,
+when the merge lands, and the merge will still look green.
+
+**From experience (current-generation models, 2026):** A pull request was set to
+auto-merge and landed while some of its CI jobs were still red, because only a few checks
+had been marked required and the failing jobs were not among them. The merge notification
+looked like a normal green merge; the red runs were only discovered afterwards on the
+default branch.
+
+**What to do:** Find out what your platform's auto-merge actually waits for, and audit
+that set against the checks you believe gate the merge — the gap is invisible until it
+bites. For anything you care about, either make the check blocking or don't use
+auto-merge: watch all checks finish, then merge deliberately.
+
+---
+
+<a id="field-note-27"></a>
+### Field Note #27 — A delegate must return the deliverable, not a promise.
+
+**Observation:** When an agent hands work to another agent, every layer in between has to
+add something — synthesis, verification, judgment. A layer that only relays adds cost and
+dilutes accountability, and a delegate that answers with "I've started another agent on
+it" has not answered.
+
+**From experience (current-generation models, 2026):** A research task was delegated to an
+agent, which delegated it to a second agent, which spawned a third. One intermediate agent
+consumed a five-figure token budget while making zero tool calls; its entire output was an
+acknowledgment. The layers above it returned status narration ("it's in progress, I'll let
+you know") rather than results. The actual work happened only at the bottom of the chain,
+and everything between the requester and the worker was overhead.
+
+**What to do:** The agent you hand a task to should return the deliverable itself, not a
+report that another agent is working on it. Keep delegation chains shallow, and let a
+middle layer exist only when it adds synthesis or verification. A final answer of "I've
+kicked off a sub-agent" means the task is not done.
 
 ---
 
