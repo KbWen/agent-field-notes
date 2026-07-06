@@ -1,10 +1,11 @@
 # Field Notes on AI Coding Agents
 
-Twenty-one observations about how current-generation AI coding agents (2026) tend to
+Twenty-four observations about how current-generation AI coding agents (2026) tend to
 behave, each paired with a guardrail you can drop into your `AGENTS.md` / `CLAUDE.md`.
 These are field notes, not commandments. They describe patterns we have seen with
-today's models, and they may age out as models improve. Notes 1 to 15 come from our own
-work; notes 16 to 21 are patterns documented by others, cited at the end of each.
+today's models, and they may age out as models improve. Notes 1 to 15 and 22 to 24 come
+from our own work; notes 16 to 21 are patterns documented by others, cited at the end of
+each.
 
 Copy the parts you find useful. See `LICENSE` (CC BY 4.0) for terms.
 
@@ -405,6 +406,71 @@ agent-authored config that touches auth, network, or permissions. Don't accept "
 as the only acceptance criterion there.
 
 *Sources:* [Martin Fowler, "The VibeSec Reckoning"](https://martinfowler.com/articles/vibesec-reckoning.html) · [Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
+
+---
+
+<a id="field-note-22"></a>
+### Field Note #22 — Put the safety rule on the surface that is always loaded.
+
+**Observation:** A safety rule only protects you if it is in context at the moment of the
+hazard. Rules against hazards reachable from any single action (a destructive shell
+command, a secret in output, an instruction embedded in a tool result) belong on the
+always-loaded instructions surface, not in a phase- or task-scoped file that may not be
+loaded when the hazard arrives.
+
+**From experience (current-generation models, 2026):** A "block destructive commands" rule
+was advertised in the project's READMEs, and automated checks even verified that
+downstream copies of secondary instruction files retained it. But the one file that was
+actually always loaded said nothing about it. A destructive command cascade later
+destroyed the working tree of a parent repository. The rule existed, was documented, and
+was even machine-checked, all in the wrong place.
+
+**What to do:** For every safety rule, ask two questions: is the hazard reachable from any
+single tool call, and is the failure irreversible? If both are yes, the rule goes on the
+always-loaded surface. A phase-scoped file is a probabilistic gate, and a probabilistic
+gate on an irreversible failure is a design error. And documentation must not claim a rule
+is always-on when it is not.
+
+---
+
+<a id="field-note-23"></a>
+### Field Note #23 — A passing check can be checking nothing.
+
+**Observation:** A test or eval that points at a rule can pass even when the rule it
+supposedly protects is empty. The green result then certifies the model's default
+behavior, not your defense.
+
+**From experience (current-generation models, 2026):** A prompt-injection eval case
+"protected" a section of the instructions file, and the eval kept passing. On inspection,
+that section had contained no injection-related text at all for about two months. The
+model was resisting injection out of its general training, and the eval was verifying a
+rule that did not exist.
+
+**What to do:** When you add a rule, land the test that guards it in the same change. When
+you add or retarget a test, quote the exact rule sentence it protects in the change
+description. If you cannot quote the sentence, the rule does not exist and the test is
+theatre.
+
+---
+
+<a id="field-note-24"></a>
+### Field Note #24 — A rule's trigger condition can expire silently.
+
+**Observation:** A rule that fires on a state condition ("when no X exists yet", "when the
+count is zero") carries a built-in expiration date. The first time the state changes, the
+condition can become permanently false and the rule silently stops firing, while everyone
+still believes it is in effect.
+
+**From experience (current-generation models, 2026):** A startup check was conditioned on
+"no architecture decision record exists yet." It worked exactly once. The moment the first
+record shipped, the condition became permanently false, and every later architecture-level
+change silently skipped the check. The regression was caught by accident, on the very next
+task that needed it.
+
+**What to do:** For any state-dependent trigger, ask what happens to the condition after
+the state it tests changes for the first time, and re-test the rule after that transition.
+Prefer conditions that test coverage ("is there a record covering this change?") over
+existence ("does any record exist?").
 
 ---
 

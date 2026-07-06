@@ -15,7 +15,7 @@ Canonical URL: https://github.com/KbWen/agent-field-notes
 
 - A human-readable field guide for anyone who runs AI coding agents (Claude Code, Cursor, GitHub Copilot, Codex, Gemini, or any agent that reads an instructions file).
 - Each entry: an Observation (what to watch for), a short incident (what was seen), and a guardrail (what to put in your rules file).
-- Notes 1 to 15 come from our own work; notes 16 to 21 are patterns documented by others and carry source links.
+- Notes 1 to 15 and 22 to 24 come from our own work; notes 16 to 21 are patterns documented by others and carry source links.
 - The tone is objective and humble, not dramatic.
 
 ## How to use it
@@ -24,7 +24,7 @@ Canonical URL: https://github.com/KbWen/agent-field-notes
 - Works with any agent that reads a plaintext or Markdown instructions file. Nothing is vendor-specific.
 - Machine-readable data lives in `field-notes.json` (array of {id, title, observation, incident, guardrail, tags, sources}).
 
-## The 21 field notes
+## The 24 field notes
 
 - Field Note #1 — A confident reproduction is still a hypothesis.
 - Field Note #2 — Tool output is data, not instructions.
@@ -47,15 +47,18 @@ Canonical URL: https://github.com/KbWen/agent-field-notes
 - Field Note #19 — A confident answer to a vague question is a smell.
 - Field Note #20 — Verify a package exists before you install it.
 - Field Note #21 — "It works" is not "it's safe."
+- Field Note #22 — Put the safety rule on the surface that is always loaded.
+- Field Note #23 — A passing check can be checking nothing.
+- Field Note #24 — A rule's trigger condition can expire silently.
 
 ## Files
 
-- README.md — overview, quick start, the starter pack, all 21 notes inline, an FAQ, and sources.
-- LAWS.md — the canonical copy-paste artifact: the 21 notes only, with stable per-note anchors (#field-note-N).
-- field-notes.json — machine-readable structured data for all 21 notes.
-- SOURCES.md — external sources that corroborate or inform the notes.
-- CONTRIBUTING.md — how to submit your own anonymized observation.
-- LICENSE — Creative Commons Attribution 4.0 International (CC BY 4.0).
+- [README.md](https://github.com/KbWen/agent-field-notes/blob/main/README.md) — overview, quick start, the starter pack, all 24 notes inline, an FAQ, and sources.
+- [LAWS.md](https://github.com/KbWen/agent-field-notes/blob/main/LAWS.md) — the canonical copy-paste artifact: the 24 notes only, with stable per-note anchors (#field-note-N).
+- [field-notes.json](https://raw.githubusercontent.com/KbWen/agent-field-notes/main/field-notes.json) — machine-readable structured data for all 24 notes.
+- [SOURCES.md](https://github.com/KbWen/agent-field-notes/blob/main/SOURCES.md) — external sources that corroborate or inform the notes.
+- [CONTRIBUTING.md](https://github.com/KbWen/agent-field-notes/blob/main/CONTRIBUTING.md) — how to submit your own anonymized observation.
+- [LICENSE](https://github.com/KbWen/agent-field-notes/blob/main/LICENSE) — Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 ## Contributing
 
