@@ -4,7 +4,10 @@
 Verifies that README.md, LAWS.md, field-notes.json, and llms.txt agree on the
 set of field notes (same count, same titles, same order, contiguous ids), that
 per-note anchors exist in README.md and LAWS.md, and that relative markdown
-links in README.md, CONTRIBUTING.md, and llms.txt resolve to real files.
+links in README.md, README.zh-TW.md, CONTRIBUTING.md, and llms.txt resolve to
+real files. It also catches facts that go stale when a note is added: the note
+count quoted in prose, the "notes X to Y" ranges that separate our own incidents
+from cited ones, and cited sources missing from a surface.
 
 Stdlib only. Run from anywhere; paths are resolved relative to the repo root
 (the parent of this file's directory).
@@ -20,6 +23,10 @@ HEADER_RE = re.compile(r"^### Field Note #(\d+) — (.+?)\s*$", re.MULTILINE)
 ANCHOR_RE = re.compile(r'<a id="field-note-(\d+)"></a>')
 LLMS_BULLET_RE = re.compile(r"^- Field Note #(\d+) — (.+?)\s*$", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+# Prose that quotes the total, e.g. "32 notes", "32 field notes", "32 則筆記".
+COUNT_RE = re.compile(r"(?<![#\d])\b(\d+) (?:(?:field )?notes\b|observations\b|則筆記)")
+# Prose that quotes provenance, e.g. "notes 16 to 21 and 28 to 32".
+RANGE_RE = re.compile(r"\bnotes (\d+(?: to \d+)?(?:(?:, | and )\d+(?: to \d+)?)*)", re.IGNORECASE)
 
 
 def read_text(path: Path) -> str:
@@ -55,6 +62,53 @@ def parse_json_notes(text: str):
     return [(int(n["id"]), norm(n["title"])) for n in notes]
 
 
+def format_ranges(ids, pair="{} to {}", joiner=" and "):
+    """[1, 2, 3, 7, 8] -> '1 to 3 and 7 to 8'."""
+    runs = []
+    for i in ids:
+        if runs and i == runs[-1][1] + 1:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+    return joiner.join(pair.format(a, b) if a != b else str(a) for a, b in runs)
+
+
+def check_prose_facts(texts, json_data):
+    """Check quoted counts, provenance ranges, and sources against field-notes.json."""
+    errors = []
+    notes = json_data["notes"]
+    cited = [n["id"] for n in notes if n.get("sources")]
+    own = [n["id"] for n in notes if not n.get("sources")]
+    allowed = {format_ranges(own), format_ranges(cited)}
+
+    for name, text in texts.items():
+        flat = " ".join(text.split())
+        counts = [int(c) for c in COUNT_RE.findall(flat)]
+        if not counts and name != "SOURCES.md":
+            errors.append(f"{name}: no note count found in prose (check COUNT_RE)")
+        for count in counts:
+            if count != len(notes):
+                errors.append(f"{name}: prose says {count} notes, expected {len(notes)}")
+        if name == "README.zh-TW.md":
+            expected = format_ranges(cited, "第 {} 到 {} 則", "與")
+            if expected not in flat:
+                errors.append(f"{name}: missing provenance range {expected!r}")
+            continue
+        ranges = RANGE_RE.findall(flat)
+        for found in ranges:
+            if found not in allowed:
+                errors.append(f"{name}: stale range 'notes {found}', expected one of {sorted(allowed)}")
+        for expected in allowed - set(ranges):
+            errors.append(f"{name}: missing provenance range 'notes {expected}'")
+
+    for note in notes:
+        for url in note.get("sources", []):
+            for name in ("README.md", "LAWS.md", "SOURCES.md"):
+                if url not in texts[name]:
+                    errors.append(f"{name}: missing source for note {note['id']}: {url}")
+    return errors
+
+
 def find_md_links(text: str):
     """Return relative link targets (strip anchors/query) from markdown link syntax."""
     targets = []
@@ -75,6 +129,8 @@ def main():
     laws = read_text(ROOT / "LAWS.md")
     llms = read_text(ROOT / "llms.txt")
     contributing = read_text(ROOT / "CONTRIBUTING.md")
+    readme_zh = read_text(ROOT / "README.zh-TW.md")
+    sources = read_text(ROOT / "SOURCES.md")
     json_text = read_text(ROOT / "field-notes.json")
 
     try:
@@ -135,9 +191,21 @@ def main():
     if missing_laws_anchors:
         errors.append(f"LAWS.md missing anchors for: {sorted(missing_laws_anchors)}")
 
+    errors.extend(check_prose_facts(
+        {
+            "README.md": readme,
+            "README.zh-TW.md": readme_zh,
+            "LAWS.md": laws,
+            "SOURCES.md": sources,
+            "llms.txt": llms,
+        },
+        json.loads(json_text),
+    ))
+
     # Relative markdown link targets must exist on disk.
     link_sources = {
         "README.md": readme,
+        "README.zh-TW.md": readme_zh,
         "CONTRIBUTING.md": contributing,
         "llms.txt": llms,
     }
@@ -154,7 +222,8 @@ def main():
         sys.exit(1)
 
     print(f"PASS: {len(reference)} field notes consistent across README.md, LAWS.md, "
-          f"field-notes.json, and llms.txt; all anchors and relative links resolved.")
+          f"field-notes.json, and llms.txt; anchors, relative links, counts, provenance "
+          f"ranges, and cited sources all check out.")
 
 
 if __name__ == "__main__":
