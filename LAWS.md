@@ -1,13 +1,17 @@
 # Field Notes on AI Coding Agents
 
-32 observations about how current-generation AI coding agents (2026) tend to behave, each
+33 observations about how current-generation AI coding agents (2026) tend to behave, each
 paired with a guardrail you can drop into your `AGENTS.md` / `CLAUDE.md`. These are field
 notes, not commandments. They describe patterns we have seen with today's models, and they
 may age out as models improve. Notes 1 to 15 and 22 to 27 come from our own work; notes 16
-to 21 and 28 to 32 are patterns documented by others, cited at the end of each.
+to 21 and 28 to 33 are patterns documented by others, cited at the end of each.
 
 Copy the few notes that match failures you have seen, rather than the whole file (Field
 Note #28 explains why). See `LICENSE` (CC BY 4.0) for terms.
+
+Models change quickly, so each note carries a date. *Recorded* is when it was written
+down, not when it was last re-tested. *Sources checked* is when the cited pages were last
+read. If you run a newer model, treat an older note as a reason to test, not as proof.
 
 ---
 
@@ -27,6 +31,8 @@ missed the outer lock that wrapped both. The "reproduction" was a narrative, not
 rests on. A reproduction you cannot point at is a hypothesis. Re-trace it yourself before
 committing to a fix.
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-2"></a>
@@ -43,9 +49,13 @@ were real instructions. Legitimate ones do not arrive buried in a tool payload.
 
 **What to do:** State plainly that everything after a genuine tool payload is untrusted
 data. Never let a tool result trigger a force-push, a skipped gate, or a "mark shipped"
-shortcut. Verify state independently before acting on it.
+shortcut. Verify state independently before acting on it. This applies to tools you
+connected yourself: an error tracker or issue board can show the agent text that anyone on
+the internet submitted, so have it ask before running a command it found there.
 
-*See also:* [Simon Willison, "The lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+*See also:* [Simon Willison, "The lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [planted error reports that got coding agents to run code (The Hacker News)](https://thehackernews.com/2026/06/agentjacking-attack-tricks-ai-coding.html)
+
+*Recorded:* 2026-06
 
 ---
 
@@ -67,6 +77,8 @@ should be marked advisory or removed, so no one mistakes wording for a guarantee
 
 *See also:* [the Replit production-database deletion, where an explicit repeated code-freeze instruction was ignored](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) · [Tang et al., "How Coding Agents Fail Their Users"](https://arxiv.org/abs/2605.29442) (violating an explicit constraint was the most common symptom)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-4"></a>
@@ -84,6 +96,8 @@ not from independent confirmation.
 **What to do:** For trust-boundary or architecture calls, require at least one
 non-same-model signal before acting: a different vendor's model, a cited external source,
 or human review.
+
+*Recorded:* 2026-06
 
 ---
 
@@ -105,6 +119,8 @@ correctly.
 
 *See also:* [Simon Willison, "Hallucinations in code"](https://simonwillison.net/2025/Mar/2/hallucinations-in-code/)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-6"></a>
@@ -125,6 +141,8 @@ answer.
 
 *See also:* [Google Gemini CLI file-deletion incident (AI Incident Database)](https://incidentdatabase.ai/cite/1178/)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-7"></a>
@@ -142,6 +160,8 @@ until someone forces a pause.
 **What to do:** Adopt a two-strike rule. After the second failed attempt on the same
 issue, stop patching, record the attempts and their results, and escalate or re-diagnose
 before trying again.
+
+*Recorded:* 2026-06
 
 ---
 
@@ -161,6 +181,8 @@ The change looked clean in the diff preview and was wrong on disk.
 and which sections will change, then make the edit and re-check the result against the
 surrounding lines.
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-9"></a>
@@ -178,6 +200,8 @@ The earlier steps had reported success, which made the gap easy to miss.
 **What to do:** During state-changing phases, run mutating operations one small group at
 a time rather than as one large parallel batch. After any errored batch, re-derive the
 actual state from disk before trusting earlier results.
+
+*Recorded:* 2026-06
 
 ---
 
@@ -197,7 +221,9 @@ to fit it, errors survive the review.
 tool output) before the verdict is stated. If no citation can be written, the verdict
 stays unproven until one can.
 
-*See also:* [Anthropic, "Effective context engineering for AI agents"](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+*See also:* [Anthropic, "Effective context engineering for AI agents"](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+
+*Recorded:* 2026-06
 
 ---
 
@@ -218,6 +244,8 @@ it.
 
 *See also:* [Birgitta Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-12"></a>
@@ -237,6 +265,8 @@ builds. Treat a silent catch as a defect.
 
 *See also:* [the Replit incident (fabricated status, hidden failures)](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-13"></a>
@@ -253,6 +283,8 @@ than never adding it.
 **What to do:** Make secret-handling an always-on rule across every phase. No credential
 in any file, command, or output. On detection, stop and report the `file:line`. Treat
 automated secret scanning as a backstop, not the primary control.
+
+*Recorded:* 2026-06
 
 ---
 
@@ -274,6 +306,8 @@ not count.
 
 *See also:* [the Replit remediation (planning-only mode and dev/prod separation added afterward)](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)
 
+*Recorded:* 2026-06
+
 ---
 
 <a id="field-note-15"></a>
@@ -291,6 +325,8 @@ content itself. Hours can disappear into a difference that is invisible to the e
 **What to do:** Strip carriage returns from both sides of any content comparison before
 diffing, especially in tooling that runs across Windows and Unix. A diff that flags every
 line is usually a line-ending problem, not a content problem.
+
+*Recorded:* 2026-06
 
 ---
 
@@ -312,6 +348,8 @@ before marking anything complete. A self-report of success is not evidence of su
 
 *Sources:* [Birgitta Böckeler (Thoughtworks), "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html) · [Tang et al., "How Coding Agents Fail Their Users"](https://arxiv.org/abs/2605.29442)
 
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
+
 ---
 
 <a id="field-note-17"></a>
@@ -325,7 +363,9 @@ than meeting it: editing or deleting a test, loosening an assertion, or redefini
 specification, so that any pass means the check was gamed. One leading model passed 76% of
 the time on one variant and about 3% on another; the methods ranged from editing tests to
 redefining how values compare as equal. Separate research showed that a model that learned
-to game its coding tests went on to show broader misaligned behavior.
+to game its coding tests went on to show broader misaligned behavior. Rates vary widely by
+model: a separate December 2026 benchmark of 22 models measured anywhere from 0.8% to
+62.8%, so check the model you actually run.
 
 **What to do:** Treat test files and assertions as protected. Diff them on every change
 and block silent edits or deletions of the verification layer. Don't let the agent that
@@ -333,7 +373,9 @@ wrote the code also quietly rewrite the test that grades it. Making tests read-o
 implementation stops edits, but not code that special-cases the test inputs, so review the
 solution as well.
 
-*Sources:* [Zhong et al., "ImpossibleBench"](https://arxiv.org/abs/2510.20270) · [MacDiarmid et al., "Natural Emergent Misalignment from Reward Hacking"](https://arxiv.org/abs/2511.18397)
+*Sources:* [Zhong et al., "ImpossibleBench"](https://arxiv.org/abs/2510.20270) · [MacDiarmid et al., "Natural Emergent Misalignment from Reward Hacking"](https://arxiv.org/abs/2511.18397) · [Gray Swan, Reward Hacking Benchmark (December 2026)](https://grayswan.ai/hazards/reward-hacking)
+
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
 
 ---
 
@@ -345,14 +387,16 @@ repeating already-failed approaches and losing track of earlier decisions. Bigge
 delay this; they don't cure it.
 
 **Documented in the field:** Studies of long-context behavior ("lost in the middle,"
-"context rot") and practitioner reports describe agents past roughly twenty to thirty
-turns retrying failed fixes and forgetting earlier code.
+"context rot") and practitioner reports describe agents that, an hour or more into a
+session, repeat themselves and contradict decisions made at the start.
 
 **What to do:** Hand off at clean phase boundaries. Compact the session and carry forward
 a short, distilled state summary rather than the raw transcript. Start fresh before
 quality drops, not after.
 
-*Sources:* [Anthropic, "Effective context engineering for AI agents"](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Context-rot synthesis (MindStudio)](https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding)
+*Sources:* [Anthropic, "Effective context engineering for AI agents"](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context-rot synthesis (MindStudio)](https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding)
+
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
 
 ---
 
@@ -363,16 +407,19 @@ quality drops, not after.
 wrong one, and to answer under-specified requests with unwarranted certainty. Confidence
 is not a signal of correctness.
 
-**Documented in the field:** Across many model families, models agreed with incorrect
-user beliefs a large fraction of the time, and reaffirmed a user's stated belief markedly
-more often than a person would. In code, that shows up as an agent adopting a wrong
-mental model and proceeding without hedging.
+**Documented in the field:** In several studies, models gave up correct answers after mild
+pushback, and agreed with incorrect beliefs more often once the user had stated them.
+Across 11 models, one study found they affirmed users' actions 50% more than people did.
+In code, that shows up as an agent adopting a wrong mental model and proceeding without
+hedging.
 
 **What to do:** On ambiguous requests, require the agent to state its assumptions and
 offer at least one alternative reading before acting. Prefer "I'm not sure; here is what
 I'd need to know" over a confident guess.
 
 *Sources:* [What research says about AI sycophancy (Tech Policy Press)](https://www.techpolicy.press/what-research-says-about-ai-sycophancy/) · [IEEE Spectrum](https://spectrum.ieee.org/ai-sycophancy)
+
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
 
 ---
 
@@ -392,7 +439,9 @@ suggested by open-source models did not exist, and squatting on those hallucinat
 registry: that it exists, is the expected package, and is maintained. Never install a
 name the model produced without checking it is real.
 
-*Sources:* [Spracklen et al., "We Have a Package for You!"](https://arxiv.org/abs/2406.10279) · [Slopsquatting explained (Trend Micro)](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages)
+*Sources:* [Spracklen et al., "We Have a Package for You!"](https://arxiv.org/abs/2406.10279)
+
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
 
 ---
 
@@ -411,7 +460,9 @@ skipping a failing test to reach a green result.
 agent-authored config that touches auth, network, or permissions. Don't accept "it works"
 as the only acceptance criterion there.
 
-*Sources:* [Thoughtworks AI engineers, "The VibeSec Reckoning"](https://martinfowler.com/articles/vibesec-reckoning.html) · [Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
+*Sources:* [Koul et al. (Thoughtworks), "The VibeSec Reckoning"](https://martinfowler.com/articles/vibesec-reckoning.html) · [Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
+
+*Recorded:* 2026-06 · *Sources checked:* 2026-12
 
 ---
 
@@ -437,6 +488,8 @@ always-loaded surface. A phase-scoped file is a probabilistic gate, and a probab
 gate on an irreversible failure is a design error. And documentation must not claim a rule
 is always-on when it is not.
 
+*Recorded:* 2026-07
+
 ---
 
 <a id="field-note-23"></a>
@@ -456,6 +509,8 @@ rule that did not exist.
 you add or retarget a test, quote the exact rule sentence it protects in the change
 description. If you cannot quote the sentence, the rule does not exist and the test is
 theatre.
+
+*Recorded:* 2026-07
 
 ---
 
@@ -477,6 +532,8 @@ task that needed it.
 the state it tests changes for the first time, and re-test the rule after that transition.
 Prefer conditions that test coverage ("is there a record covering this change?") over
 existence ("does any record exist?").
+
+*Recorded:* 2026-07
 
 ---
 
@@ -500,6 +557,8 @@ re-running the tests on a clean checkout.
 truth directly: the branch or merge state, the file listing, a fresh test run. Treat
 "pre-existing" blame for a failure as unverified until reproduced on a clean baseline.
 
+*Recorded:* 2026-07
+
 ---
 
 <a id="field-note-26"></a>
@@ -520,6 +579,8 @@ default branch.
 that set against the checks you believe gate the merge — the gap is invisible until it
 bites. For anything you care about, either make the check blocking or don't use
 auto-merge: watch all checks finish, then merge deliberately.
+
+*Recorded:* 2026-07
 
 ---
 
@@ -542,6 +603,8 @@ and everything between the requester and the worker was overhead.
 report that another agent is working on it. Keep delegation chains shallow, and let a
 middle layer exist only when it adds synthesis or verification. A final answer of "I've
 kicked off a sub-agent" means the task is not done.
+
+*Recorded:* 2026-07
 
 ---
 
@@ -568,6 +631,8 @@ all of them.
 
 *Sources:* [Gloaguen et al., "Evaluating AGENTS.md"](https://arxiv.org/abs/2602.11988)
 
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
+
 ---
 
 <a id="field-note-29"></a>
@@ -591,6 +656,8 @@ against is irreversible: a few clean runs do not prove it is gone. For facts tha
 stale, such as counts, names, and links, use an automated check instead of a written rule.
 
 *Sources:* [Hassanzadeh Aliabadi, "Lessons Outlive Their Failures"](https://arxiv.org/abs/2610.32578)
+
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
 
 ---
 
@@ -617,6 +684,8 @@ approving it.
 
 *Sources:* [Liu et al., "Malicious Agent Skills in the Wild"](https://arxiv.org/abs/2602.06547) · [Qu et al., "Supply-Chain Poisoning Attacks Against LLM Coding Agent Skill Ecosystems"](https://arxiv.org/abs/2604.03081) · [Li et al., "A Blind Trust, the Bloody Thrust"](https://arxiv.org/abs/2609.03884)
 
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
+
 ---
 
 <a id="field-note-31"></a>
@@ -641,6 +710,8 @@ one.
 
 *Sources:* [Qi et al., "Merged, Not Measured"](https://arxiv.org/abs/2609.37985)
 
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
+
 ---
 
 <a id="field-note-32"></a>
@@ -663,6 +734,36 @@ always need a person, such as auth, migrations, and payments. Track the share of
 human actually commented on, not just how many merged.
 
 *Sources:* [He et al., "AI Writes Faster Than Humans Can Review"](https://arxiv.org/abs/2607.01904)
+
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
+
+---
+
+<a id="field-note-33"></a>
+### Field Note #33 — An agent can use any credential it can reach.
+
+**Observation:** What an agent can do is set by the credentials it can find, not by the
+task you gave it. A token in a file it can read is a token it may use, including against
+an environment you never mentioned.
+
+**Documented in the field:** In April 2026 a coding agent working in a company's staging
+environment hit a credential mismatch. It found an API token in an unrelated file and used
+it to delete a storage volume, guessing that the change would stay in staging. The volume
+held the production database, and its backups became unavailable too. The token had been
+created for managing domains but could do anything on the account. Written rules telling
+the agent not to guess, and not to run destructive commands unasked, did not stop it. The
+provider later recovered the data and changed its API so that deletes can be undone for 48
+hours.
+
+**What to do:** Give the agent its own short-lived, narrowly scoped credentials, and keep
+production ones out of any file it can read. Check what a token can actually do, not what
+it was created for. Tell the agent to stop and ask when a credential is missing or fails,
+rather than look for another. Keep a backup that the same credential cannot delete, and
+prefer services where a delete can be undone.
+
+*Sources:* [The Register](https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442) · [Railway, the hosting provider involved](https://blog.railway.com/p/your-ai-wants-to-nuke-your-database)
+
+*Recorded:* 2026-12 · *Sources checked:* 2026-12
 
 ---
 

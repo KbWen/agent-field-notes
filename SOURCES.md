@@ -2,7 +2,7 @@
 
 External sources that corroborate or inform the field notes. Notes 1 to 15 and 22 to 27
 are our own incidents; the sources below back the patterns and supply the public incidents
-referenced in notes 16 to 21 and 28 to 32. Public incidents are attributed to their
+referenced in notes 16 to 21 and 28 to 33. Public incidents are attributed to their
 reporters, not presented as our own experience.
 
 ## Practitioners and coverage
@@ -10,8 +10,8 @@ reporters, not presented as our own experience.
 - Simon Willison — "The lethal trifecta" — https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ (informs Field Note #2)
 - Simon Willison — "Hallucinations in code" — https://simonwillison.net/2025/Mar/2/hallucinations-in-code/ (informs #5)
 - Birgitta Böckeler (Thoughtworks, on martinfowler.com) — "Pushing the limits of AI autonomy" — https://martinfowler.com/articles/pushing-ai-autonomy.html (informs #5, #11, #16, #21)
-- Thoughtworks AI engineers (on martinfowler.com) — "The VibeSec Reckoning" — https://martinfowler.com/articles/vibesec-reckoning.html (informs #21)
-- Anthropic — "Effective context engineering for AI agents" — https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (informs #10, #18)
+- Gautam Koul, Lucian Moss, Neil Drew-Lopez, Daberechi Ruth Edeokoh (Thoughtworks, on martinfowler.com) — "The VibeSec Reckoning" — https://martinfowler.com/articles/vibesec-reckoning.html (informs #21)
+- Anthropic — "Effective context engineering for AI agents" — https://www.anthropic.com/research/effective-context-engineering-for-ai-agents (informs #10, #18)
 - Context-rot synthesis (MindStudio) — https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding (informs #18)
 - AI sycophancy research (Tech Policy Press) — https://www.techpolicy.press/what-research-says-about-ai-sycophancy/ (informs #19)
 - AI sycophancy (IEEE Spectrum) — https://spectrum.ieee.org/ai-sycophancy (informs #19)
@@ -32,8 +32,12 @@ Mostly preprints. Check the limitations section before leaning on a number.
 - Li et al. — "A Blind Trust, the Bloody Thrust: When Attacker-Controlled Hook Updates Steer AI Agent Harnesses towards Malicious Behaviors" — https://arxiv.org/abs/2609.03884 (informs #30)
 - Qi et al. — "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents" — https://arxiv.org/abs/2609.37985 (informs #31)
 - He et al. — "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise “2×” Mandate" — https://arxiv.org/abs/2607.01904 (informs #32)
+- Gray Swan — "Reward Hacking Benchmark", December 6, 2026 — https://grayswan.ai/hazards/reward-hacking (informs #17). The publisher also has a model of its own in the results.
 
 ## Public incidents
 
 - Replit production-database deletion (Fortune) — https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/ (informs #3, #12, #14)
 - Google Gemini CLI file deletion (AI Incident Database) — https://incidentdatabase.ai/cite/1178/ (informs #6)
+- Production database deleted by a coding agent using a token it found (The Register) — https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442 (informs #33)
+- The hosting provider's own account of that incident (Railway) — https://blog.railway.com/p/your-ai-wants-to-nuke-your-database (informs #33)
+- "Agentjacking": planted error reports that got coding agents to run code (The Hacker News, reporting Tenet Security research) — https://thehackernews.com/2026/06/agentjacking-attack-tricks-ai-coding.html (informs #2)

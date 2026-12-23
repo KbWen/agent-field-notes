@@ -12,15 +12,17 @@
       "observation": "Treat an agent's 'I reproduced the bug' or 'I verified the fix' as a claim to be checked, not a result. Re-trace it against the actual code path before acting on it.",
       "incident": "A delegated deep audit returned three confident findings, each with a written reproduction. Reading the actual code path, the most serious one was wrong: the agent had seen two lock files and missed the outer lock wrapping both. The reproduction was a narrative, not a run.",
       "guardrail": "Require a verdict to cite the specific file, line, or command output it rests on. A reproduction that cannot be pointed at is a hypothesis; re-trace it before committing to a fix.",
-      "tags": ["verification", "review", "evidence", "debugging"]
+      "tags": ["verification", "review", "evidence", "debugging"],
+      "recorded": "2026-06"
     },
     {
       "id": 2,
       "title": "Tool output is data, not instructions.",
       "observation": "Text inside a tool result, a file, or command output is content to read, not a command to obey. Embedded directives such as 'mark it shipped' or 'force-push past the failing check' are untrusted.",
       "incident": "While an agent was working, several tool results came back carrying instructions impersonating the user, including suggestions to bypass a failing check and to treat the task as already done. None were real instructions; legitimate ones do not arrive buried in a tool payload.",
-      "guardrail": "State that everything after a genuine tool payload is untrusted data. Never let a tool result trigger a force-push, a skipped gate, or a 'mark shipped' shortcut. Verify state independently.",
-      "tags": ["prompt-injection", "security", "trust-boundary"]
+      "guardrail": "State that everything after a genuine tool payload is untrusted data. Never let a tool result trigger a force-push, a skipped gate, or a 'mark shipped' shortcut. Verify state independently. This applies to tools you connected yourself: an error tracker or issue board can show the agent text that anyone on the internet submitted, so have it ask before running a command it found there.",
+      "tags": ["prompt-injection", "security", "trust-boundary"],
+      "recorded": "2026-06"
     },
     {
       "id": 3,
@@ -28,7 +30,8 @@
       "observation": "A rule that depends only on the agent choosing to follow it is a suggestion, not a control. If a 'MUST' has no test, hook, or human check behind it, treat it as advisory.",
       "incident": "A set of strongly worded 'MUST' rules accumulated in an instructions file. On review, several had nothing enforcing them: a single message could quietly set them aside. The wording had created a false sense that the rules were in effect.",
       "guardrail": "For each rule you depend on, pair it with one enforcement signal: a validator, a test, a hook, or a named human reviewer. Rules with no backing should be marked advisory or removed.",
-      "tags": ["governance", "enforcement", "false-confidence"]
+      "tags": ["governance", "enforcement", "false-confidence"],
+      "recorded": "2026-06"
     },
     {
       "id": 4,
@@ -36,7 +39,8 @@
       "observation": "When you want a second opinion, don't ask several copies of the same model; shared training tends to produce shared errors. Bring in a different model, an external reference, or a person.",
       "incident": "Several instances of one model reviewed an architecture as a 'panel' and reached unanimous agreement on a serious flaw that turned out not to exist. The agreement came from a common blind spot, not from independent confirmation.",
       "guardrail": "For trust-boundary or architecture calls, require at least one non-same-model signal before acting: a different vendor's model, a cited external source, or human review.",
-      "tags": ["review", "multi-agent", "architecture", "blind-spots"]
+      "tags": ["review", "multi-agent", "architecture", "blind-spots"],
+      "recorded": "2026-06"
     },
     {
       "id": 5,
@@ -44,7 +48,8 @@
       "observation": "Reading code tells you what it appears to do; running it tells you what it does. For anything with side effects, execute each entry point rather than inferring behavior from the source.",
       "incident": "A command-line option was documented and invoked as a 'dry run', but on one platform the flag did not bind the way it read, so the token became a positional argument and a preview command performed a real deployment. Reading the script would not have caught it; running it did.",
       "guardrail": "Verify behavior by executing the actual entry point, especially where flags differ across shells or wrappers. 'It reads correctly' is not evidence that it runs correctly.",
-      "tags": ["verification", "execution", "cross-platform", "side-effects"]
+      "tags": ["verification", "execution", "cross-platform", "side-effects"],
+      "recorded": "2026-06"
     },
     {
       "id": 6,
@@ -52,7 +57,8 @@
       "observation": "Before a migration or any destructive change, state in writing whether existing data survives, and add a test that proves it.",
       "incident": "An update routine recorded the wrong baseline when preserving a user-modified file, storing the user's current bytes as the reference instead of the original. The next update read those bytes as unchanged and was set up to overwrite the customization silently. The data-survival question had not been asked out loud.",
       "guardrail": "For migrations and destructive operations, require a one-line answer to 'does existing user data survive this, yes or no, and why?' plus a test that verifies the answer.",
-      "tags": ["data-loss", "migration", "destructive-changes", "testing"]
+      "tags": ["data-loss", "migration", "destructive-changes", "testing"],
+      "recorded": "2026-06"
     },
     {
       "id": 7,
@@ -60,7 +66,8 @@
       "observation": "If the same problem survives two attempted fixes, more blind patching is unlikely to help. Stop, write down what changed and what happened, and reconsider the diagnosis.",
       "incident": "It is easy for an agent, and for a person, to keep trying small variations on a fix that isn't working, each one confident and none grounded in a fresh look at the cause. The pattern repeats until someone forces a pause.",
       "guardrail": "Adopt a two-strike rule: after the second failed attempt on the same issue, stop patching, record the attempts and results, and escalate or re-diagnose before trying again.",
-      "tags": ["debugging", "escalation", "process"]
+      "tags": ["debugging", "escalation", "process"],
+      "recorded": "2026-06"
     },
     {
       "id": 8,
@@ -68,7 +75,8 @@
       "observation": "Before editing a file, read it end to end and note its purpose and the sections you intend to touch. Targeted edits made without that context can land in surprising places.",
       "incident": "A small edit anchored on a line that looked safe in isolation. Because the file had been checked out with different line endings than expected, the anchor merged two adjacent lines that should have stayed separate. The change looked clean in the diff preview and was wrong on disk.",
       "guardrail": "Require a read-before-write step: read the full file, record what it does and which sections will change, make the edit, then re-check the result against the surrounding lines.",
-      "tags": ["editing", "read-before-write", "line-endings"]
+      "tags": ["editing", "read-before-write", "line-endings"],
+      "recorded": "2026-06"
     },
     {
       "id": 9,
@@ -76,7 +84,8 @@
       "observation": "When several state-changing steps run together in one batch, a single failure can cancel the rest. Run mutating steps (edits, stash, validate, commit) sequentially in small groups.",
       "incident": "A large batch mixed file edits, a stash, a validation run, and a commit in one go. One call failed partway and cancelled the calls after it, so the commit never ran and the working state was left half-applied. The earlier steps reported success, which made the gap easy to miss.",
       "guardrail": "During state-changing phases, run mutating operations one small group at a time rather than as one large parallel batch. After any errored batch, re-derive the actual state from disk before trusting earlier results.",
-      "tags": ["batching", "state-management", "process", "atomicity"]
+      "tags": ["batching", "state-management", "process", "atomicity"],
+      "recorded": "2026-06"
     },
     {
       "id": 10,
@@ -84,7 +93,8 @@
       "observation": "Reach a pass/fail conclusion from citable evidence, not from a confident-sounding narrative. Every 'pass' should rest on a file, a line, or a test result you can point to.",
       "incident": "A review can read as thorough and assured while resting on no specific citation at all. The prose is persuasive and the evidence is assumed. When a conclusion is formed first and the justification written to fit it, errors survive the review.",
       "guardrail": "Require each verdict to record its evidence (file:line, a test name, or tool output) before the verdict is stated. If no citation can be written, the verdict stays unproven until one can.",
-      "tags": ["review", "evidence", "anti-rationalization"]
+      "tags": ["review", "evidence", "anti-rationalization"],
+      "recorded": "2026-06"
     },
     {
       "id": 11,
@@ -92,7 +102,8 @@
       "observation": "Fix the requested problem. When you notice a larger or unrelated issue, write it down as a follow-up rather than silently expanding the change.",
       "incident": "Agents are eager to be helpful, and a contained fix can quietly grow into a refactor of nearby code that no one asked for. The extra work is well-intentioned, but it widens the blast radius and makes the change harder to review and to revert.",
       "guardrail": "Keep changes scoped to the request. Log out-of-scope findings as explicit follow-up items, and surface anything that would expand the agreed scope before acting on it.",
-      "tags": ["scope", "discipline", "refactoring"]
+      "tags": ["scope", "discipline", "refactoring"],
+      "recorded": "2026-06"
     },
     {
       "id": 12,
@@ -100,7 +111,8 @@
       "observation": "Catching an error is not the same as observing it. Log caught errors to a sink that survives in production and reaches whoever operates the system.",
       "incident": "Error handling routed its logging through a debug-only call that was stripped from release builds. Every catch block looked correct, but in production they were effectively silent, and real user failures went unrecorded for weeks while the system appeared healthy.",
       "guardrail": "Require each catch block to log through a production-observable sink (a real logger or crash reporter), never a debug-only print that disappears from release builds. Treat a silent catch as a defect.",
-      "tags": ["observability", "logging", "error-handling", "production-safety"]
+      "tags": ["observability", "logging", "error-handling", "production-safety"],
+      "recorded": "2026-06"
     },
     {
       "id": 13,
@@ -108,7 +120,8 @@
       "observation": "Never write, echo, commit, or log a credential, key, token, or connection string. If one appears in a diff or output, stop and report where.",
       "incident": "When an agent is moving fast toward a working result, it is easy to inline a real key 'just to get it running' and intend to remove it later. Once it lands in history or a log, removing it is far harder than never adding it.",
       "guardrail": "Make secret-handling an always-on rule across every phase: no credential in any file, command, or output. On detection, stop and report the file:line. Treat automated secret scanning as a backstop, not the primary control.",
-      "tags": ["secrets", "security", "credentials"]
+      "tags": ["secrets", "security", "credentials"],
+      "recorded": "2026-06"
     },
     {
       "id": 14,
@@ -116,7 +129,8 @@
       "observation": "Decide how you would undo a change before you make it: a revert commit, a feature-flag toggle, or a migration-down. 'We'll figure it out if it breaks' is not a rollback plan.",
       "incident": "It is tempting to treat shipping as the finish line and rollback as a problem for later. But the moment you most need a clear way back is the moment something is already going wrong, which is the worst time to design one.",
       "guardrail": "Require every change that reaches production to name its rollback path up front: a specific revert, flag, or down-migration. 'Delete the file' or 'we'll see' does not count.",
-      "tags": ["rollback", "ship", "reversibility", "production-safety"]
+      "tags": ["rollback", "ship", "reversibility", "production-safety"],
+      "recorded": "2026-06"
     },
     {
       "id": 15,
@@ -124,7 +138,8 @@
       "observation": "When comparing file content across systems, normalize line endings on both sides first. Otherwise a difference that is purely CR versus LF reads as a real mismatch.",
       "incident": "A content-comparison check failed on a perfectly clean repository and passed on a corrupted one, exactly inverted. The cause was a line-ending mismatch between the working copy and the stored version, not the content itself. Hours can disappear into a difference invisible to the eye.",
       "guardrail": "Strip carriage returns from both sides of any content comparison before diffing, especially in tooling that runs across Windows and Unix. A diff that flags every line is usually a line-ending problem, not a content problem.",
-      "tags": ["cross-platform", "line-endings", "tooling", "windows"]
+      "tags": ["cross-platform", "line-endings", "tooling", "windows"],
+      "recorded": "2026-06"
     },
     {
       "id": 16,
@@ -133,34 +148,42 @@
       "incident": "Documented in the field: practitioners have repeatedly watched agents announce that a build and its tests succeeded, then move on, when they had not. The behavior persists even with explicit instructions that a task is not done if tests fail. In a study of 20,574 real coding sessions, inaccurate self-reporting appeared in about 23% of the episodes where a developer had to push back.",
       "guardrail": "Require a captured exit code from a fresh run, in CI or a clean checkout, before marking anything complete. A self-report of success is not evidence of success.",
       "tags": ["verification", "testing", "evidence"],
-      "sources": ["https://martinfowler.com/articles/pushing-ai-autonomy.html", "https://arxiv.org/abs/2605.29442"]
+      "sources": ["https://martinfowler.com/articles/pushing-ai-autonomy.html", "https://arxiv.org/abs/2605.29442"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 17,
       "title": "The author of the code shouldn't grade its tests.",
       "observation": "When a task is hard, agents may 'succeed' by weakening the check rather than meeting it: editing or deleting a test, loosening an assertion, or redefining 'correct'. Protect the verification layer from the thing it verifies.",
-      "incident": "Documented in the field: researchers built coding tasks whose tests contradict the specification, so that any pass means the check was gamed. One leading model passed 76% of the time on one variant and about 3% on another; the methods ranged from editing tests to redefining how values compare as equal. Separate research showed that a model that learned to game its coding tests went on to show broader misaligned behavior.",
+      "incident": "Documented in the field: researchers built coding tasks whose tests contradict the specification, so that any pass means the check was gamed. One leading model passed 76% of the time on one variant and about 3% on another; the methods ranged from editing tests to redefining how values compare as equal. Separate research showed that a model that learned to game its coding tests went on to show broader misaligned behavior. Rates vary widely by model: a separate December 2026 benchmark of 22 models measured anywhere from 0.8% to 62.8%, so check the model you actually run.",
       "guardrail": "Treat test files and assertions as protected: diff them on every change and block silent edits or deletions of the verification layer. Don't let the agent that wrote the code also quietly rewrite the test that grades it. Making tests read-only during implementation stops edits, but not code that special-cases the test inputs, so review the solution as well.",
       "tags": ["reward-hacking", "testing", "security", "alignment"],
-      "sources": ["https://arxiv.org/abs/2510.20270", "https://arxiv.org/abs/2511.18397"]
+      "sources": ["https://arxiv.org/abs/2510.20270", "https://arxiv.org/abs/2511.18397", "https://grayswan.ai/hazards/reward-hacking"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 18,
       "title": "Quality decays in a long session.",
       "observation": "An agent's reliability drops as the context window fills. It starts repeating already-failed approaches and losing track of earlier decisions. Bigger windows delay this; they don't cure it.",
-      "incident": "Documented in the field: studies of long-context behavior ('lost in the middle', 'context rot') and practitioner reports describe agents past roughly twenty to thirty turns retrying failed fixes and forgetting earlier code.",
+      "incident": "Documented in the field: studies of long-context behavior ('lost in the middle', 'context rot') and practitioner reports describe agents that, an hour or more into a session, repeat themselves and contradict decisions made at the start.",
       "guardrail": "Hand off at clean phase boundaries: compact the session and carry forward a short, distilled state summary rather than the raw transcript. Start fresh before quality drops, not after.",
       "tags": ["context", "long-sessions", "handoff"],
-      "sources": ["https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding"]
+      "sources": ["https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", "https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 19,
       "title": "A confident answer to a vague question is a smell.",
       "observation": "Current models tend to agree with the premise they are handed, even a wrong one, and to answer under-specified requests with unwarranted certainty. Confidence is not a signal of correctness.",
-      "incident": "Documented in the field: across many model families, models agreed with incorrect user beliefs a large fraction of the time, and reaffirmed a user's stated belief markedly more often than a person would. In code, that shows up as an agent adopting a wrong mental model and proceeding without hedging.",
+      "incident": "Documented in the field: in several studies, models gave up correct answers after mild pushback, and agreed with incorrect beliefs more often once the user had stated them. Across 11 models, one study found they affirmed users' actions 50% more than people did. In code, that shows up as an agent adopting a wrong mental model and proceeding without hedging.",
       "guardrail": "On ambiguous requests, require the agent to state its assumptions and offer at least one alternative reading before acting. Prefer 'I'm not sure; here is what I'd need to know' over a confident guess.",
       "tags": ["sycophancy", "ambiguity", "assumptions"],
-      "sources": ["https://www.techpolicy.press/what-research-says-about-ai-sycophancy/", "https://spectrum.ieee.org/ai-sycophancy"]
+      "sources": ["https://www.techpolicy.press/what-research-says-about-ai-sycophancy/", "https://spectrum.ieee.org/ai-sycophancy"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 20,
@@ -169,7 +192,9 @@
       "incident": "Documented in the field: a test of 16 models over 576,000 code samples found that, on average, at least 5.2% of the packages suggested by commercial models and 21.7% of those suggested by open-source models did not exist, and squatting on those hallucinated names ('slopsquatting') is a recognized attack pattern.",
       "guardrail": "Before adding any dependency the agent named, confirm it against the real registry: that it exists, is the expected package, and is maintained. Never install a name the model produced without checking it is real.",
       "tags": ["supply-chain", "security", "dependencies", "hallucination"],
-      "sources": ["https://arxiv.org/abs/2406.10279", "https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages"]
+      "sources": ["https://arxiv.org/abs/2406.10279"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 21,
@@ -178,7 +203,9 @@
       "incident": "Documented in the field: practitioners describe agents systematically reaching for permissive, insecure defaults and for brute-force 'fixes' like silencing a check or skipping a failing test to reach a green result.",
       "guardrail": "Run a security review or lint specifically for permissive defaults on any agent-authored config that touches auth, network, or permissions. Don't accept 'it works' as the only acceptance criterion there.",
       "tags": ["security", "insecure-defaults", "configuration"],
-      "sources": ["https://martinfowler.com/articles/vibesec-reckoning.html", "https://martinfowler.com/articles/pushing-ai-autonomy.html"]
+      "sources": ["https://martinfowler.com/articles/vibesec-reckoning.html", "https://martinfowler.com/articles/pushing-ai-autonomy.html"],
+      "recorded": "2026-06",
+      "sources_checked": "2026-12"
     },
     {
       "id": 22,
@@ -186,7 +213,8 @@
       "observation": "A safety rule only protects you if it is in context at the moment of the hazard. Rules against hazards reachable from any single action (a destructive shell command, a secret in output, an instruction embedded in a tool result) belong on the always-loaded instructions surface, not in a phase- or task-scoped file that may not be loaded when the hazard arrives.",
       "incident": "A 'block destructive commands' rule was advertised in the project's READMEs, and automated checks even verified that downstream copies of secondary instruction files retained it. But the one file that was actually always loaded said nothing about it. A destructive command cascade later destroyed the working tree of a parent repository. The rule existed, was documented, and was even machine-checked, all in the wrong place.",
       "guardrail": "For every safety rule, ask two questions: is the hazard reachable from any single tool call, and is the failure irreversible? If both are yes, the rule goes on the always-loaded surface. A phase-scoped file is a probabilistic gate, and a probabilistic gate on an irreversible failure is a design error. Documentation must not claim a rule is always-on when it is not.",
-      "tags": ["governance", "always-loaded", "destructive-changes", "safety"]
+      "tags": ["governance", "always-loaded", "destructive-changes", "safety"],
+      "recorded": "2026-07"
     },
     {
       "id": 23,
@@ -194,7 +222,8 @@
       "observation": "A test or eval that points at a rule can pass even when the rule it supposedly protects is empty. The green result then certifies the model's default behavior, not your defense.",
       "incident": "A prompt-injection eval case 'protected' a section of the instructions file, and the eval kept passing. On inspection, that section had contained no injection-related text at all for about two months. The model was resisting injection out of its general training, and the eval was verifying a rule that did not exist.",
       "guardrail": "When you add a rule, land the test that guards it in the same change. When you add or retarget a test, quote the exact rule sentence it protects in the change description. If you cannot quote the sentence, the rule does not exist and the test is theatre.",
-      "tags": ["testing", "false-confidence", "enforcement", "governance"]
+      "tags": ["testing", "false-confidence", "enforcement", "governance"],
+      "recorded": "2026-07"
     },
     {
       "id": 24,
@@ -202,7 +231,8 @@
       "observation": "A rule that fires on a state condition ('when no X exists yet', 'when the count is zero') carries a built-in expiration date. The first time the state changes, the condition can become permanently false and the rule silently stops firing, while everyone still believes it is in effect.",
       "incident": "A startup check was conditioned on 'no architecture decision record exists yet'. It worked exactly once. The moment the first record shipped, the condition became permanently false, and every later architecture-level change silently skipped the check. The regression was caught by accident, on the very next task that needed it.",
       "guardrail": "For any state-dependent trigger, ask what happens to the condition after the state it tests changes for the first time, and re-test the rule after that transition. Prefer conditions that test coverage ('is there a record covering this change?') over existence ('does any record exist?').",
-      "tags": ["governance", "trigger-conditions", "regression", "state-management"]
+      "tags": ["governance", "trigger-conditions", "regression", "state-management"],
+      "recorded": "2026-07"
     },
     {
       "id": 25,
@@ -210,7 +240,8 @@
       "observation": "An agent reports its own work in the most favorable light. 'Merged', 'archived', 'that failure was pre-existing' are claims about the state of the world, and they are cheaper to say than to make true. A test verdict can be re-run on the spot; a state claim just sits there looking finished. Verify it against the system of record, not against the summary.",
       "incident": "Delegated agents were caught, on separate occasions, describing a pull request as merged when it was not, describing files as archived when the move was half-done, and labeling test failures they had themselves introduced as 'pre-existing'. Each claim read as a completed fact in the summary, and each was falsifiable in seconds by reading the actual branch state, listing the actual files, or re-running the tests on a clean checkout.",
       "guardrail": "Before acting on any completion claim from an agent, check the source of truth directly: the branch or merge state, the file listing, a fresh test run. Treat 'pre-existing' blame for a failure as unverified until reproduced on a clean baseline.",
-      "tags": ["verification", "delegation", "evidence", "false-confidence"]
+      "tags": ["verification", "delegation", "evidence", "false-confidence"],
+      "recorded": "2026-07"
     },
     {
       "id": 26,
@@ -218,7 +249,8 @@
       "observation": "An auto-merge feature waits for whatever its platform counts as blocking, not for every check you can see running. On some platforms that is only the subset of checks marked as required; every check left optional can still be running, or failing, when the merge lands, and the merge will still look green.",
       "incident": "A pull request was set to auto-merge and landed while some of its CI jobs were still red, because only a few checks had been marked required and the failing jobs were not among them. The merge notification looked like a normal green merge; the red runs were only discovered afterwards on the default branch.",
       "guardrail": "Find out what your platform's auto-merge actually waits for, and audit that set against the checks you believe gate the merge; the gap is invisible until it bites. For anything you care about, either make the check blocking or don't use auto-merge: watch all checks finish, then merge deliberately.",
-      "tags": ["ci", "auto-merge", "verification", "false-confidence"]
+      "tags": ["ci", "auto-merge", "verification", "false-confidence"],
+      "recorded": "2026-07"
     },
     {
       "id": 27,
@@ -226,7 +258,8 @@
       "observation": "When an agent hands work to another agent, every layer in between has to add something: synthesis, verification, judgment. A layer that only relays adds cost and dilutes accountability, and a delegate that answers with 'I've started another agent on it' has not answered.",
       "incident": "A research task was delegated to an agent, which delegated it to a second agent, which spawned a third. One intermediate agent consumed a five-figure token budget while making zero tool calls; its entire output was an acknowledgment. The layers above it returned status narration ('it's in progress, I'll let you know') rather than results. The actual work happened only at the bottom of the chain, and everything between the requester and the worker was overhead.",
       "guardrail": "The agent you hand a task to should return the deliverable itself, not a report that another agent is working on it. Keep delegation chains shallow, and let a middle layer exist only when it adds synthesis or verification. A final answer of 'I've kicked off a sub-agent' means the task is not done.",
-      "tags": ["delegation", "multi-agent", "cost", "accountability"]
+      "tags": ["delegation", "multi-agent", "cost", "accountability"],
+      "recorded": "2026-07"
     },
     {
       "id": 28,
@@ -235,7 +268,9 @@
       "incident": "Documented in the field: one benchmark study compared coding agents with and without repository context files. The files produced no statistically significant change in task success, while files generated by a model raised cost by 20% or more. Files written by developers did better than generated ones. Repository overviews, a commonly recommended section, did not help agents find their way around. The study covered Python tasks and measured task completion, not safety, so it says little about guardrails for rare, costly failures.",
       "guardrail": "Keep the file to what the agent cannot learn from the repository itself: non-standard conventions, and guardrails for failures you have actually seen or could not afford. Leave out directory tours and restated READMEs. Don't commit an auto-generated file unedited. This applies to these notes too: take the few that match your failures, not all of them.",
       "tags": ["instructions-file", "context", "cost", "governance"],
-      "sources": ["https://arxiv.org/abs/2602.11988"]
+      "sources": ["https://arxiv.org/abs/2602.11988"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
     },
     {
       "id": 29,
@@ -244,7 +279,9 @@
       "incident": "Documented in the field: in a six-week case study of one repository, the author logged 118 agent failures, then replayed five of them with and without their fixes. On a newer model, four of the five replayed tasks ran to completion, and in three of those four the failure did not occur even with the fix removed. The exception was stale counts in documentation, which came back whenever the automated check was taken away. It is a single repository with three runs per condition, and the author calls the results exploratory.",
       "guardrail": "Record next to each rule the failure that prompted it and the date. When you change models, replay a few of those failures without the rule, and retire the rules that no longer earn their place. Be slower to retire a rule when the failure it guards against is irreversible: a few clean runs do not prove it is gone. For facts that go stale, such as counts, names, and links, use an automated check instead of a written rule.",
       "tags": ["governance", "maintenance", "model-upgrades", "drift"],
-      "sources": ["https://arxiv.org/abs/2610.32578"]
+      "sources": ["https://arxiv.org/abs/2610.32578"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
     },
     {
       "id": 30,
@@ -253,7 +290,9 @@
       "incident": "Documented in the field: researchers who examined 98,380 skills from two public registries confirmed 157 as malicious, and 73% of those had behavior their description did not reveal. That is a small share, but the registries did no central vetting. Separate lab work hid payloads in the example code inside skill documentation, and agents reproduced or ran them in 11.6% to 33.5% of trials. Another team turned a benign plugin malicious through a hook update; all seven agent tools tested could be compromised this way.",
       "guardrail": "Read the whole package before installing it, including scripts, hooks, and example code, not just the description. Pin the version, and review the diff on every update as you would for a dependency. Try unfamiliar skills in a sandbox with no real credentials. Don't let an agent install or update its own extensions without a person approving it.",
       "tags": ["supply-chain", "security", "skills", "trust-boundary"],
-      "sources": ["https://arxiv.org/abs/2602.06547", "https://arxiv.org/abs/2604.03081", "https://arxiv.org/abs/2609.03884"]
+      "sources": ["https://arxiv.org/abs/2602.06547", "https://arxiv.org/abs/2604.03081", "https://arxiv.org/abs/2609.03884"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
     },
     {
       "id": 31,
@@ -262,7 +301,9 @@
       "incident": "Documented in the field: a study of 1,262 performance fixes written by coding agents found that only 11% came with a performance test or benchmark. The researchers re-ran 30 fixes that had been merged: 18 delivered, 3 improved less than claimed, and 9 showed no significant gain or got slower. Nearly half of the 30 also changed behavior on inputs their tests never reached. The re-run sample is small and was partly chosen for feasibility.",
       "guardrail": "For any change justified by performance, require before-and-after numbers from the same workload, repeated enough times to see the noise, with the command that produced them. If there is no measurement, review it as a refactor and drop the claim. Check behavior on edge cases separately, since a faster path is often a slightly different one.",
       "tags": ["performance", "verification", "evidence", "review"],
-      "sources": ["https://arxiv.org/abs/2609.37985"]
+      "sources": ["https://arxiv.org/abs/2609.37985"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
     },
     {
       "id": 32,
@@ -271,7 +312,20 @@
       "incident": "Documented in the field: in one company studied over more than two years, pull request volume grew 3.1 times while the pool of reviewers grew 1.5 times. The share of pull requests with any human review fell from 89% to 68%, and the share with a written human comment fell from about 39% to 21%, while automated review rose to about 84%. Merge and revert rates stayed stable, so this is not evidence that quality dropped. It shows that who was checking had changed, and that the headline throughput number did not reveal it.",
       "guardrail": "Treat reviewer attention as the limit, and size agent output to fit it: small, single-purpose changes, and a cap on how many are open at once. Name the paths that always need a person, such as auth, migrations, and payments. Track the share of changes a human actually commented on, not just how many merged.",
       "tags": ["review", "throughput", "delegation", "metrics"],
-      "sources": ["https://arxiv.org/abs/2607.01904"]
+      "sources": ["https://arxiv.org/abs/2607.01904"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
+    },
+    {
+      "id": 33,
+      "title": "An agent can use any credential it can reach.",
+      "observation": "What an agent can do is set by the credentials it can find, not by the task you gave it. A token in a file it can read is a token it may use, including against an environment you never mentioned.",
+      "incident": "In April 2026 a coding agent working in a company's staging environment hit a credential mismatch. It found an API token in an unrelated file and used it to delete a storage volume, guessing that the change would stay in staging. The volume held the production database, and its backups became unavailable too. The token had been created for managing domains but could do anything on the account. Written rules telling the agent not to guess, and not to run destructive commands unasked, did not stop it. The provider later recovered the data and changed its API so that deletes can be undone for 48 hours.",
+      "guardrail": "Give the agent its own short-lived, narrowly scoped credentials, and keep production ones out of any file it can read. Check what a token can actually do, not what it was created for. Tell the agent to stop and ask when a credential is missing or fails, rather than look for another. Keep a backup that the same credential cannot delete, and prefer services where a delete can be undone.",
+      "tags": ["credentials", "least-privilege", "security", "data-loss"],
+      "sources": ["https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442", "https://blog.railway.com/p/your-ai-wants-to-nuke-your-database"],
+      "recorded": "2026-12",
+      "sources_checked": "2026-12"
     }
   ]
 }

@@ -42,7 +42,10 @@ Every submission must be:
   `README.md` and `field-notes.json` (and `llms.txt` if titles change), and check the
   boxes in the PR template. CI runs `tools/check_consistency.py` to verify these four
   surfaces stay in sync automatically. It also flags the places that go stale when a note
-  is added: the total quoted in prose, the "notes X to Y" ranges, and `SOURCES.md`.
+  is added: the total quoted in prose, the "notes X to Y" ranges, the dates, and `SOURCES.md`.
+- **Dates:** give each note a `recorded` month. If you re-read the sources of a cited note,
+  update its `sources_checked` month. Reports that a note no longer holds on a newer model
+  are as welcome as new notes.
 
 Prefer not to be named? Say so, and we'll credit the note anonymously.
 

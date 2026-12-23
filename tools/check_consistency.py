@@ -7,7 +7,8 @@ per-note anchors exist in README.md and LAWS.md, and that relative markdown
 links in README.md, README.zh-TW.md, CONTRIBUTING.md, and llms.txt resolve to
 real files. It also catches facts that go stale when a note is added: the note
 count quoted in prose, the "notes X to Y" ranges that separate our own incidents
-from cited ones, and cited sources missing from a surface.
+from cited ones, the recorded and sources-checked dates, and cited sources
+missing from a surface.
 
 Stdlib only. Run from anywhere; paths are resolved relative to the repo root
 (the parent of this file's directory).
@@ -23,6 +24,7 @@ HEADER_RE = re.compile(r"^### Field Note #(\d+) — (.+?)\s*$", re.MULTILINE)
 ANCHOR_RE = re.compile(r'<a id="field-note-(\d+)"></a>')
 LLMS_BULLET_RE = re.compile(r"^- Field Note #(\d+) — (.+?)\s*$", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+DATE_RE = re.compile(r"\d{4}-(?:0[1-9]|1[0-2])")
 # Prose that quotes the total, e.g. "32 notes", "32 field notes", "32 則筆記".
 COUNT_RE = re.compile(r"(?<![#\d])\b(\d+) (?:(?:field )?notes\b|observations\b|則筆記)")
 # Prose that quotes provenance, e.g. "notes 16 to 21 and 28 to 32".
@@ -73,6 +75,24 @@ def format_ranges(ids, pair="{} to {}", joiner=" and "):
     return joiner.join(pair.format(a, b) if a != b else str(a) for a, b in runs)
 
 
+def check_dates(note, texts):
+    """Every note needs a recorded date; cited notes also need a sources_checked date."""
+    recorded, checked = note.get("recorded"), note.get("sources_checked")
+    if not DATE_RE.fullmatch(recorded or ""):
+        return [f"field-notes.json: note {note['id']} needs recorded as YYYY-MM"]
+    if bool(note.get("sources")) != bool(DATE_RE.fullmatch(checked or "")):
+        return [f"field-notes.json: note {note['id']} needs sources_checked (YYYY-MM) "
+                f"exactly when it cites sources"]
+    line = f"*Recorded:* {recorded}" + (f" · *Sources checked:* {checked}" if checked else "")
+    errors = []
+    for name in ("README.md", "LAWS.md"):
+        section = texts[name].partition(f'<a id="field-note-{note["id"]}"></a>')[2]
+        section = section.partition('<a id="field-note-')[0]
+        if line not in section.splitlines():
+            errors.append(f"{name}: note {note['id']} should have the line {line!r}")
+    return errors
+
+
 def check_prose_facts(texts, json_data):
     """Check quoted counts, provenance ranges, and sources against field-notes.json."""
     errors = []
@@ -102,6 +122,7 @@ def check_prose_facts(texts, json_data):
             errors.append(f"{name}: missing provenance range 'notes {expected}'")
 
     for note in notes:
+        errors.extend(check_dates(note, texts))
         for url in note.get("sources", []):
             for name in ("README.md", "LAWS.md", "SOURCES.md"):
                 if url not in texts[name]:
@@ -223,7 +244,7 @@ def main():
 
     print(f"PASS: {len(reference)} field notes consistent across README.md, LAWS.md, "
           f"field-notes.json, and llms.txt; anchors, relative links, counts, provenance "
-          f"ranges, and cited sources all check out.")
+          f"ranges, dates, and cited sources all check out.")
 
 
 if __name__ == "__main__":
