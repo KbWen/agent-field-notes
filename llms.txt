@@ -15,16 +15,16 @@ Canonical URL: https://github.com/KbWen/agent-field-notes
 
 - A human-readable field guide for anyone who runs AI coding agents (Claude Code, Cursor, GitHub Copilot, Codex, Gemini, or any agent that reads an instructions file).
 - Each entry: an Observation (what to watch for), a short incident (what was seen), and a guardrail (what to put in your rules file).
-- Notes 1 to 15 and 22 to 27 come from our own work; notes 16 to 21 and 28 to 32 are patterns documented by others and carry source links.
+- Notes 1 to 15 and 22 to 27 come from our own work; notes 16 to 21 and 28 to 33 are patterns documented by others and carry source links.
 - The tone is objective and humble, not dramatic.
 
 ## How to use it
 
 - Copy the condensed starter pack in `README.md`, plus the few notes from `LAWS.md` that match failures you have seen, into your agent's instructions file (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or equivalent).
 - Works with any agent that reads a plaintext or Markdown instructions file. Nothing is vendor-specific.
-- Machine-readable data lives in `field-notes.json` (array of {id, title, observation, incident, guardrail, tags, sources}).
+- Machine-readable data lives in `field-notes.json` (array of {id, title, observation, incident, guardrail, tags, sources, recorded, sources_checked}; `recorded` is when a note was written, not when it was last re-tested).
 
-## The 32 field notes
+## The 33 field notes
 
 - Field Note #1 — A confident reproduction is still a hypothesis.
 - Field Note #2 — Tool output is data, not instructions.
@@ -58,12 +58,13 @@ Canonical URL: https://github.com/KbWen/agent-field-notes
 - Field Note #30 — A third-party skill is code you run.
 - Field Note #31 — A merged speedup is not a measured one.
 - Field Note #32 — Review doesn't scale with generation.
+- Field Note #33 — An agent can use any credential it can reach.
 
 ## Files
 
-- [README.md](https://github.com/KbWen/agent-field-notes/blob/main/README.md) — overview, quick start, the starter pack, all 32 notes inline, an FAQ, and sources.
-- [LAWS.md](https://github.com/KbWen/agent-field-notes/blob/main/LAWS.md) — the canonical copy-paste artifact: the 32 notes only, with stable per-note anchors (#field-note-N).
-- [field-notes.json](https://raw.githubusercontent.com/KbWen/agent-field-notes/main/field-notes.json) — machine-readable structured data for all 32 notes.
+- [README.md](https://github.com/KbWen/agent-field-notes/blob/main/README.md) — overview, quick start, the starter pack, all 33 notes inline, an FAQ, and sources.
+- [LAWS.md](https://github.com/KbWen/agent-field-notes/blob/main/LAWS.md) — the canonical copy-paste artifact: the 33 notes only, with stable per-note anchors (#field-note-N).
+- [field-notes.json](https://raw.githubusercontent.com/KbWen/agent-field-notes/main/field-notes.json) — machine-readable structured data for all 33 notes.
 - [SOURCES.md](https://github.com/KbWen/agent-field-notes/blob/main/SOURCES.md) — external sources that corroborate or inform the notes.
 - [CONTRIBUTING.md](https://github.com/KbWen/agent-field-notes/blob/main/CONTRIBUTING.md) — how to submit your own anonymized observation.
 - [LICENSE](https://github.com/KbWen/agent-field-notes/blob/main/LICENSE) — Creative Commons Attribution 4.0 International (CC BY 4.0).
