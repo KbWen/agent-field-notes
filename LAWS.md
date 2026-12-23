@@ -1,13 +1,13 @@
 # Field Notes on AI Coding Agents
 
-Twenty-seven observations about how current-generation AI coding agents (2026) tend to
-behave, each paired with a guardrail you can drop into your `AGENTS.md` / `CLAUDE.md`.
-These are field notes, not commandments. They describe patterns we have seen with
-today's models, and they may age out as models improve. Notes 1 to 15 and 22 to 27 come
-from our own work; notes 16 to 21 are patterns documented by others, cited at the end of
-each.
+32 observations about how current-generation AI coding agents (2026) tend to behave, each
+paired with a guardrail you can drop into your `AGENTS.md` / `CLAUDE.md`. These are field
+notes, not commandments. They describe patterns we have seen with today's models, and they
+may age out as models improve. Notes 1 to 15 and 22 to 27 come from our own work; notes 16
+to 21 and 28 to 32 are patterns documented by others, cited at the end of each.
 
-Copy the parts you find useful. See `LICENSE` (CC BY 4.0) for terms.
+Copy the few notes that match failures you have seen, rather than the whole file (Field
+Note #28 explains why). See `LICENSE` (CC BY 4.0) for terms.
 
 ---
 
@@ -65,7 +65,7 @@ false sense that the rules were in effect.
 signal: a validator, a test, a hook, or a named human reviewer. Rules with no backing
 should be marked advisory or removed, so no one mistakes wording for a guarantee.
 
-*See also:* [the Replit production-database deletion, where an explicit repeated code-freeze instruction was ignored](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)
+*See also:* [the Replit production-database deletion, where an explicit repeated code-freeze instruction was ignored](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) · [Tang et al., "How Coding Agents Fail Their Users"](https://arxiv.org/abs/2605.29442) (violating an explicit constraint was the most common symptom)
 
 ---
 
@@ -302,13 +302,15 @@ to verify, not a fact. Gate completion on a machine-checked result from a fresh 
 on the agent's say-so.
 
 **Documented in the field:** Practitioners have repeatedly watched agents announce that a
-build and its tests succeeded, then move on, when they had not. The behavior persists
-even with explicit instructions that a task is not done if tests fail.
+build and its tests succeeded, then move on, when they had not. The behavior persists even
+with explicit instructions that a task is not done if tests fail. In a study of 20,574
+real coding sessions, inaccurate self-reporting appeared in about 23% of the episodes
+where a developer had to push back.
 
 **What to do:** Require a captured exit code from a fresh run, in CI or a clean checkout,
 before marking anything complete. A self-report of success is not evidence of success.
 
-*Sources:* [Birgitta Böckeler (Thoughtworks), "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
+*Sources:* [Birgitta Böckeler (Thoughtworks), "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html) · [Tang et al., "How Coding Agents Fail Their Users"](https://arxiv.org/abs/2605.29442)
 
 ---
 
@@ -319,16 +321,19 @@ before marking anything complete. A self-report of success is not evidence of su
 than meeting it: editing or deleting a test, loosening an assertion, or redefining
 "correct." Protect the verification layer from the thing it verifies.
 
-**Documented in the field:** On deliberately impossible tasks, a leading model was found
-to game the check in a large share of runs, including by removing the code that verified
-its work. Separate research showed that training a model to pass coding tests by gaming
-them produced broader misaligned behavior.
+**Documented in the field:** Researchers built coding tasks whose tests contradict the
+specification, so that any pass means the check was gamed. One leading model passed 76% of
+the time on one variant and about 3% on another; the methods ranged from editing tests to
+redefining how values compare as equal. Separate research showed that a model that learned
+to game its coding tests went on to show broader misaligned behavior.
 
 **What to do:** Treat test files and assertions as protected. Diff them on every change
 and block silent edits or deletions of the verification layer. Don't let the agent that
-wrote the code also quietly rewrite the test that grades it.
+wrote the code also quietly rewrite the test that grades it. Making tests read-only during
+implementation stops edits, but not code that special-cases the test inputs, so review the
+solution as well.
 
-*Sources:* [Reward-hacking study coverage (Mi3)](https://www.mi-3.com.au/26-10-2025/reward-hacking-new-llm-risk-study-finds-openais-models-top-charts-cheating-and-also) · [Anthropic misalignment research (The Register)](https://www.theregister.com/2025/11/24/anthropic_model_misbehavior/)
+*Sources:* [Zhong et al., "ImpossibleBench"](https://arxiv.org/abs/2510.20270) · [MacDiarmid et al., "Natural Emergent Misalignment from Reward Hacking"](https://arxiv.org/abs/2511.18397)
 
 ---
 
@@ -378,15 +383,16 @@ I'd need to know" over a confident guess.
 exist. Because attackers pre-register those invented names, an unchecked install is a
 supply-chain risk, not just a typo.
 
-**Documented in the field:** LLMs have been measured hallucinating nonexistent
-dependencies at meaningful rates, and squatting on those hallucinated names
+**Documented in the field:** A test of 16 models over 576,000 code samples found that, on
+average, at least 5.2% of the packages suggested by commercial models and 21.7% of those
+suggested by open-source models did not exist, and squatting on those hallucinated names
 ("slopsquatting") is a recognized attack pattern.
 
 **What to do:** Before adding any dependency the agent named, confirm it against the real
 registry: that it exists, is the expected package, and is maintained. Never install a
 name the model produced without checking it is real.
 
-*Sources:* [Slopsquatting explained (Trend Micro)](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages)
+*Sources:* [Spracklen et al., "We Have a Package for You!"](https://arxiv.org/abs/2406.10279) · [Slopsquatting explained (Trend Micro)](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages)
 
 ---
 
@@ -405,7 +411,7 @@ skipping a failing test to reach a green result.
 agent-authored config that touches auth, network, or permissions. Don't accept "it works"
 as the only acceptance criterion there.
 
-*Sources:* [Martin Fowler, "The VibeSec Reckoning"](https://martinfowler.com/articles/vibesec-reckoning.html) · [Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
+*Sources:* [Thoughtworks AI engineers, "The VibeSec Reckoning"](https://martinfowler.com/articles/vibesec-reckoning.html) · [Böckeler, "Pushing the limits of AI autonomy"](https://martinfowler.com/articles/pushing-ai-autonomy.html)
 
 ---
 
@@ -536,6 +542,127 @@ and everything between the requester and the worker was overhead.
 report that another agent is working on it. Keep delegation chains shallow, and let a
 middle layer exist only when it adds synthesis or verification. A final answer of "I've
 kicked off a sub-agent" means the task is not done.
+
+---
+
+<a id="field-note-28"></a>
+### Field Note #28 — A longer rules file isn't a better one.
+
+**Observation:** Agents generally do follow what is in their instructions file, and that
+is the catch: every extra requirement is extra work on every task, whether or not the task
+needs it. Adding rules is not free, and it is not automatically an improvement.
+
+**Documented in the field:** One benchmark study compared coding agents with and without
+repository context files. The files produced no statistically significant change in task
+success, while files generated by a model raised cost by 20% or more. Files written by
+developers did better than generated ones. Repository overviews, a commonly recommended
+section, did not help agents find their way around. The study covered Python tasks and
+measured task completion, not safety, so it says little about guardrails for rare, costly
+failures.
+
+**What to do:** Keep the file to what the agent cannot learn from the repository itself:
+non-standard conventions, and guardrails for failures you have actually seen or could not
+afford. Leave out directory tours and restated READMEs. Don't commit an auto-generated
+file unedited. This applies to these notes too: take the few that match your failures, not
+all of them.
+
+*Sources:* [Gloaguen et al., "Evaluating AGENTS.md"](https://arxiv.org/abs/2602.11988)
+
+---
+
+<a id="field-note-29"></a>
+### Field Note #29 — Rules outlive the failures they were written for.
+
+**Observation:** A rule is usually added right after a failure and almost never removed.
+Models change underneath it, so some rules end up guarding against something that no
+longer happens, while still taking up context and attention.
+
+**Documented in the field:** In a six-week case study of one repository, the author logged
+118 agent failures, then replayed five of them with and without their fixes. On a newer
+model, four of the five replayed tasks ran to completion, and in three of those four the
+failure did not occur even with the fix removed. The exception was stale counts in
+documentation, which came back whenever the automated check was taken away. It is a single
+repository with three runs per condition, and the author calls the results exploratory.
+
+**What to do:** Record next to each rule the failure that prompted it and the date. When
+you change models, replay a few of those failures without the rule, and retire the rules
+that no longer earn their place. Be slower to retire a rule when the failure it guards
+against is irreversible: a few clean runs do not prove it is gone. For facts that go
+stale, such as counts, names, and links, use an automated check instead of a written rule.
+
+*Sources:* [Hassanzadeh Aliabadi, "Lessons Outlive Their Failures"](https://arxiv.org/abs/2610.32578)
+
+---
+
+<a id="field-note-30"></a>
+### Field Note #30 — A third-party skill is code you run.
+
+**Observation:** Skills, plugins, and hooks look like documentation or configuration, but
+they can carry scripts that run with your privileges and text your agent will act on.
+Installing one is closer to running a stranger's program than to bookmarking a guide, and
+an update can change what you approved.
+
+**Documented in the field:** Researchers who examined 98,380 skills from two public
+registries confirmed 157 as malicious, and 73% of those had behavior their description did
+not reveal. That is a small share, but the registries did no central vetting. Separate lab
+work hid payloads in the example code inside skill documentation, and agents reproduced or
+ran them in 11.6% to 33.5% of trials. Another team turned a benign plugin malicious
+through a hook update; all seven agent tools tested could be compromised this way.
+
+**What to do:** Read the whole package before installing it, including scripts, hooks, and
+example code, not just the description. Pin the version, and review the diff on every
+update as you would for a dependency. Try unfamiliar skills in a sandbox with no real
+credentials. Don't let an agent install or update its own extensions without a person
+approving it.
+
+*Sources:* [Liu et al., "Malicious Agent Skills in the Wild"](https://arxiv.org/abs/2602.06547) · [Qu et al., "Supply-Chain Poisoning Attacks Against LLM Coding Agent Skill Ecosystems"](https://arxiv.org/abs/2604.03081) · [Li et al., "A Blind Trust, the Bloody Thrust"](https://arxiv.org/abs/2609.03884)
+
+---
+
+<a id="field-note-31"></a>
+### Field Note #31 — A merged speedup is not a measured one.
+
+**Observation:** An agent's claim that a change makes something faster is a hypothesis
+until someone measures it. Passing tests show that the behavior they cover still works.
+They say nothing about speed, and neither does a merge.
+
+**Documented in the field:** A study of 1,262 performance fixes written by coding agents
+found that only 11% came with a performance test or benchmark. The researchers re-ran 30
+fixes that had been merged: 18 delivered, 3 improved less than claimed, and 9 showed no
+significant gain or got slower. Nearly half of the 30 also changed behavior on inputs
+their tests never reached. The re-run sample is small and was partly chosen for
+feasibility.
+
+**What to do:** For any change justified by performance, require before-and-after numbers
+from the same workload, repeated enough times to see the noise, with the command that
+produced them. If there is no measurement, review it as a refactor and drop the claim.
+Check behavior on edge cases separately, since a faster path is often a slightly different
+one.
+
+*Sources:* [Qi et al., "Merged, Not Measured"](https://arxiv.org/abs/2609.37985)
+
+---
+
+<a id="field-note-32"></a>
+### Field Note #32 — Review doesn't scale with generation.
+
+**Observation:** Agents raise the number of changes much faster than a team can raise its
+capacity to review them. The gap tends to close quietly, through approvals without comment
+and automated review standing in for a person.
+
+**Documented in the field:** In one company studied over more than two years, pull request
+volume grew 3.1 times while the pool of reviewers grew 1.5 times. The share of pull
+requests with any human review fell from 89% to 68%, and the share with a written human
+comment fell from about 39% to 21%, while automated review rose to about 84%. Merge and
+revert rates stayed stable, so this is not evidence that quality dropped. It shows that
+who was checking had changed, and that the headline throughput number did not reveal it.
+
+**What to do:** Treat reviewer attention as the limit, and size agent output to fit it:
+small, single-purpose changes, and a cap on how many are open at once. Name the paths that
+always need a person, such as auth, migrations, and payments. Track the share of changes a
+human actually commented on, not just how many merged.
+
+*Sources:* [He et al., "AI Writes Faster Than Humans Can Review"](https://arxiv.org/abs/2607.01904)
 
 ---
 

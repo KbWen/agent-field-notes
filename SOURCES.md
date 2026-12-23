@@ -2,22 +2,36 @@
 
 External sources that corroborate or inform the field notes. Notes 1 to 15 and 22 to 27
 are our own incidents; the sources below back the patterns and supply the public incidents
-referenced in notes 16 to 21. Public incidents are attributed to their reporters, not
-presented as our own experience.
+referenced in notes 16 to 21 and 28 to 32. Public incidents are attributed to their
+reporters, not presented as our own experience.
 
-## Practitioners and research
+## Practitioners and coverage
 
 - Simon Willison — "The lethal trifecta" — https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ (informs Field Note #2)
 - Simon Willison — "Hallucinations in code" — https://simonwillison.net/2025/Mar/2/hallucinations-in-code/ (informs #5)
-- Birgitta Böckeler (Thoughtworks / Martin Fowler) — "Pushing the limits of AI autonomy" — https://martinfowler.com/articles/pushing-ai-autonomy.html (informs #5, #11, #16, #21)
-- Martin Fowler — "The VibeSec Reckoning" — https://martinfowler.com/articles/vibesec-reckoning.html (informs #21)
+- Birgitta Böckeler (Thoughtworks, on martinfowler.com) — "Pushing the limits of AI autonomy" — https://martinfowler.com/articles/pushing-ai-autonomy.html (informs #5, #11, #16, #21)
+- Thoughtworks AI engineers (on martinfowler.com) — "The VibeSec Reckoning" — https://martinfowler.com/articles/vibesec-reckoning.html (informs #21)
 - Anthropic — "Effective context engineering for AI agents" — https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents (informs #10, #18)
 - Context-rot synthesis (MindStudio) — https://www.mindstudio.ai/blog/what-is-context-rot-ai-coding (informs #18)
-- Reward-hacking study coverage (Mi3) — https://www.mi-3.com.au/26-10-2025/reward-hacking-new-llm-risk-study-finds-openais-models-top-charts-cheating-and-also (informs #17)
-- Model misbehavior research (The Register) — https://www.theregister.com/2025/11/24/anthropic_model_misbehavior/ (informs #17)
 - AI sycophancy research (Tech Policy Press) — https://www.techpolicy.press/what-research-says-about-ai-sycophancy/ (informs #19)
 - AI sycophancy (IEEE Spectrum) — https://spectrum.ieee.org/ai-sycophancy (informs #19)
 - Slopsquatting explainer (Trend Micro) — https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages (informs #20)
+
+## Research papers
+
+Mostly preprints. Check the limitations section before leaning on a number.
+
+- Gloaguen et al. — "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" — https://arxiv.org/abs/2602.11988 (informs #28)
+- Hassan Hassanzadeh Aliabadi — "Lessons Outlive Their Failures: A Case Study of Rules for AI Coding Agents" — https://arxiv.org/abs/2610.32578 (informs #29)
+- Tang et al. — "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions" — https://arxiv.org/abs/2605.29442 (informs #3, #16)
+- Zhong et al. — "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases" — https://arxiv.org/abs/2510.20270 (informs #17)
+- MacDiarmid et al. — "Natural Emergent Misalignment from Reward Hacking in Production RL" — https://arxiv.org/abs/2511.18397 (informs #17)
+- Spracklen et al. — "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs" — https://arxiv.org/abs/2406.10279 (informs #20)
+- Liu et al. — "“Do Not Mention This to the User”: Detecting and Understanding Malicious Agent Skills in the Wild" — https://arxiv.org/abs/2602.06547 (informs #30)
+- Qu et al. — "Supply-Chain Poisoning Attacks Against LLM Coding Agent Skill Ecosystems" — https://arxiv.org/abs/2604.03081 (informs #30)
+- Li et al. — "A Blind Trust, the Bloody Thrust: When Attacker-Controlled Hook Updates Steer AI Agent Harnesses towards Malicious Behaviors" — https://arxiv.org/abs/2609.03884 (informs #30)
+- Qi et al. — "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents" — https://arxiv.org/abs/2609.37985 (informs #31)
+- He et al. — "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise “2×” Mandate" — https://arxiv.org/abs/2607.01904 (informs #32)
 
 ## Public incidents
 
